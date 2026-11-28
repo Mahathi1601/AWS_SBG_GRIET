@@ -11,7 +11,7 @@ npm test
 npm start
 ```
 
-`npm test` compiles the server before running the tests. For a build without the test suite, use `npm run build`. The development URL is [http://localhost:3000](http://localhost:3000/). The original single-page demo remains in the repository root for reference. Start Express to view the new site.
+`npm test` compiles the server before running the tests. For a build without the test suite, use `npm run build`. Start Express to view the site at [http://localhost:3000](http://localhost:3000/).
 
 See [docs/operations.md](docs/operations.md) for content and hosting instructions.
 
