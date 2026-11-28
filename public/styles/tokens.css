@@ -3,6 +3,7 @@
   --color-orange: #ff9900;
   --color-white: #ffffff;
   --color-grey: #f2f4f7;
+
   --surface: var(--color-white);
   --surface-subtle: var(--color-grey);
   --ink: var(--color-navy);
@@ -11,6 +12,7 @@
   --accent: var(--color-orange);
   --line: rgb(35 47 62 / 17%);
   --line-inverse: rgb(255 255 255 / 20%);
+
   --space-1: .25rem;
   --space-2: .5rem;
   --space-3: .75rem;
@@ -20,13 +22,16 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
+
   --max-width: 75rem;
   --measure: 65ch;
   --gutter: var(--space-4);
   --section: var(--space-7);
   --gap: var(--space-4);
+
   --radius: .5rem;
   --control-radius: .25rem;
+
   --hero-size: 2.25rem;
   --title-size: 2rem;
   --h2-size: 1.625rem;

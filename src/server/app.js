@@ -16,77 +16,157 @@ import Contact from '../pages/Contact.jsx';
 import NotFound from '../pages/NotFound.jsx';
 import { registerDiscovery, robotsResponse } from './discovery.js';
 
-const pages = { home: Home, about: About, events: Events, resources: Resources, team: Team, gallery: Gallery, contact: Contact };
-const fontDir = dirname(fileURLToPath(import.meta.resolve('@fontsource-variable/open-sans')));
+const pages = {
+  home: Home,
+  about: About,
+  events: Events,
+  resources: Resources,
+  team: Team,
+  gallery: Gallery,
+  contact: Contact,
+};
+
+const fontDir = dirname(
+  fileURLToPath(import.meta.resolve('@fontsource-variable/open-sans'))
+);
+
 // Hash of the fixed stylesheet injected by the installed Paper Shaders runtime.
 const shaderStyle = 'sha256-bcX2M6hOeEgeI9Ttj3KtXWZuoRsKenyQAlXswSnLakA=';
 
-export function createApp({ content, publicRoot, urls, clock = Date.now, logger = console }) {
+export function createApp({
+  content,
+  publicRoot,
+  urls,
+  clock = Date.now,
+  logger = console,
+}) {
   const app = express();
   app.disable('x-powered-by');
+
   app.use((_req, res, next) => {
     res.set({
-      'Content-Security-Policy': "default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      'Content-Security-Policy':
+        "default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'X-Frame-Options': 'DENY',
     });
-    if (!urls.indexable) res.set('X-Robots-Tag', 'noindex, follow');
+    if (!urls.indexable) {
+      res.set('X-Robots-Tag', 'noindex, follow');
+    }
     next();
   });
 
   const router = express.Router({ strict: true, caseSensitive: true });
+
   app.get('/healthz', (_req, res) => res.type('text').send('ok'));
-  if (urls.base) app.get('/robots.txt', robotsResponse(urls));
+  if (urls.base) {
+    app.get('/robots.txt', robotsResponse(urls));
+  }
+
   router.get('/fonts/open-sans-latin-wght-normal.woff2', (_req, res) =>
-    res.sendFile(join(fontDir, 'files', 'open-sans-latin-wght-normal.woff2'), { maxAge: '1d' }));
+    res.sendFile(join(fontDir, 'files', 'open-sans-latin-wght-normal.woff2'), {
+      maxAge: '1d',
+    })
+  );
   router.get('/fonts/open-sans-license.txt', (_req, res) =>
-    res.sendFile(join(fontDir, 'LICENSE')));
+    res.sendFile(join(fontDir, 'LICENSE'))
+  );
   router.get('/effects/hero-shader.js', (_req, res) =>
-    res.sendFile(resolve('dist/hero-shader.js')));
-  router.use(express.static(publicRoot, { index: false, redirect: false, maxAge: '1h' }));
+    res.sendFile(resolve('dist/hero-shader.js'))
+  );
+  router.use(
+    express.static(publicRoot, {
+      index: false,
+      redirect: false,
+      maxAge: '1h',
+    })
+  );
+
   registerDiscovery(router, urls);
 
   function render(res, { route, page, Component, status }) {
     if (route?.key === 'home') {
       const policy = res.get('Content-Security-Policy');
-      res.set('Content-Security-Policy', policy.replace("script-src 'none'",
-        `script-src 'self'; style-src 'self' '${shaderStyle}'; img-src 'self' data:`));
+      res.set(
+        'Content-Security-Policy',
+        policy.replace(
+          "script-src 'none'",
+          `script-src 'self'; style-src 'self' '${shaderStyle}'; img-src 'self' data:`
+        )
+      );
     }
+
     const data = catalog(content, clock());
     const props = { site: content.site, page, urls, data };
-    const document = createElement(Document, { ...props, current: route?.key, path: route?.path },
-      createElement(Component, props));
-    res.status(status).set('Cache-Control', 'no-store').type('html')
+    const document = createElement(
+      Document,
+      { ...props, current: route?.key, path: route?.path },
+      createElement(Component, props)
+    );
+
+    res
+      .status(status)
+      .set('Cache-Control', 'no-store')
+      .type('html')
       .send('<!doctype html>' + renderToStaticMarkup(document));
   }
 
   function redirect(req, res, path) {
     const query = req.originalUrl.indexOf('?');
-    res.redirect(308, urls.href(path) + (query < 0 ? '' : req.originalUrl.slice(query)));
+    res.redirect(
+      308,
+      urls.href(path) + (query < 0 ? '' : req.originalUrl.slice(query))
+    );
   }
 
-  if (urls.base) app.get(urls.base, (req, res, next) => {
-    // The parent app can match a trailing slash too. Let the mounted router handle it.
-    if (req.path.endsWith('/')) return next();
-    redirect(req, res, '/');
-  });
-  for (const route of routes) {
-    if (route.path !== '/') router.get(route.path.slice(0, -1), (req, res) => redirect(req, res, route.path));
-    router.get(route.path, (_req, res) => render(res, {
-      route, page: content.pages[route.key], Component: pages[route.key], status: 200,
-    }));
+  if (urls.base) {
+    app.get(urls.base, (req, res, next) => {
+      // The parent app can match a trailing slash too. Let the mounted router handle it.
+      if (req.path.endsWith('/')) return next();
+      redirect(req, res, '/');
+    });
   }
+
+  for (const route of routes) {
+    if (route.path !== '/') {
+      router.get(route.path.slice(0, -1), (req, res) =>
+        redirect(req, res, route.path)
+      );
+    }
+    router.get(route.path, (_req, res) =>
+      render(res, {
+        route,
+        page: content.pages[route.key],
+        Component: pages[route.key],
+        status: 200,
+      })
+    );
+  }
+
   app.use(urls.base || '/', router);
+
   app.use((_req, res) => {
     res.set('X-Robots-Tag', 'noindex');
-    render(res, { page: { title: 'Page not found', intro: 'The page may have moved. Use the menu or return home.', description: 'Page not found.' },
-      Component: NotFound, status: 404 });
+    render(res, {
+      page: {
+        title: 'Page not found',
+        intro: 'The page may have moved. Use the menu or return home.',
+        description: 'Page not found.',
+      },
+      Component: NotFound,
+      status: 404,
+    });
   });
+
   app.use((error, _req, res, next) => {
     logger.error(error);
     if (res.headersSent) return next(error);
-    res.status(500).type('text').send('The website could not load this page. Please try again later.');
+    res
+      .status(500)
+      .type('text')
+      .send('The website could not load this page. Please try again later.');
   });
+
   return app;
 }
