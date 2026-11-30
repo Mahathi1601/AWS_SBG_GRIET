@@ -24,25 +24,6 @@ export function DemoLeader({ urls, compact = false }) {
   );
 }
 
-export function DemoEvent() {
-  return (
-    <article className="event-row demo-event">
-      <div className="date-rail">
-        <b>90</b>
-        <span>minutes</span>
-      </div>
-      <div className="event-copy">
-        <p className="demo-label">Sample event</p>
-        <h3>Deploy your first website on AWS</h3>
-        <p>
-          Bring a laptop and a simple HTML page. The session walks through
-          hosting the page on Amazon S3 and serving it through CloudFront.
-        </p>
-        <p className="meta">Beginner workshop · Illustrative agenda</p>
-      </div>
-    </article>
-  );
-}
 
 export function DemoGallery({ urls }) {
   return (

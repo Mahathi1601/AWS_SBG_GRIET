@@ -292,10 +292,6 @@
   aspect-ratio: 16 / 9;
 }
 
-.demo-event .date-rail {
-  color: var(--accent);
-}
-
 @media (max-width: 47.999rem) {
   .hero-grid {
     min-height: calc(100svh - 8.125rem);

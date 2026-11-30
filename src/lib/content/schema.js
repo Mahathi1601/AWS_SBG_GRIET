@@ -49,7 +49,8 @@ export const schemas = {
       .object({ email: z.email() })
       .or(z.object({ url: https }))
       .optional(),
-    joinUrl: https.optional(),
+    joinUrl: z.literal('').transform(() => undefined).or(https).optional(),
+    eventJoinUrl: z.literal('').transform(() => undefined).or(https).optional(),
     resourceFallbackUrl: https.optional(),
     hero: media.optional(),
     socials: z
@@ -86,6 +87,10 @@ export const schemas = {
       startAt: instant,
       endAt: instant,
       venueLabel: text,
+      topic: z.enum(['cloud', 'genai', 'serverless']).optional(),
+      format: text.optional(),
+      speaker: text.optional(),
+      tags: z.array(text).default([]),
       mode: z.enum(['campus', 'online', 'hybrid']),
       scheduleState: z.enum(['scheduled', 'postponed', 'cancelled']),
       registrationState: z.enum(['open', 'closed', 'unavailable']),

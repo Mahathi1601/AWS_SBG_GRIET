@@ -1,5 +1,5 @@
 ---
-title: "Events"
+title: "Events & Workshops"
 description: "Find confirmed events and past sessions from the AWS Student Builder Group at GRIET."
-intro: "Find confirmed workshops, talks and other club events. Times are shown in India Standard Time (UTC+05:30)."
+intro: "Find confirmed workshops, bootcamps, speaker talks, and hands-on cloud labs."
 ---

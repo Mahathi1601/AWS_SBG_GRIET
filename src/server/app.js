@@ -85,7 +85,11 @@ export function createApp({
 
   registerDiscovery(router, urls);
 
-  function render(res, { route, page, Component, status }) {
+  function render(res, { route, page, Component, status, eventQuery }) {
+    if (route?.key === 'events') {
+      const policy = res.get('Content-Security-Policy');
+      res.set('Content-Security-Policy', policy.replace("form-action 'none'", "form-action 'self'"));
+    }
     if (route?.key === 'home') {
       const policy = res.get('Content-Security-Policy');
       res.set(
@@ -98,7 +102,7 @@ export function createApp({
     }
 
     const data = catalog(content, clock());
-    const props = { site: content.site, page, urls, data };
+    const props = { site: content.site, page, urls, data, eventQuery };
     const document = createElement(
       Document,
       { ...props, current: route?.key, path: route?.path },
@@ -134,12 +138,13 @@ export function createApp({
         redirect(req, res, route.path)
       );
     }
-    router.get(route.path, (_req, res) =>
+    router.get(route.path, (req, res) =>
       render(res, {
         route,
         page: content.pages[route.key],
         Component: pages[route.key],
         status: 200,
+        eventQuery: route.key === 'events' ? req.query : undefined,
       })
     );
   }

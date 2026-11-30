@@ -6,6 +6,11 @@ const markdown = new MarkdownIt({ html: false }).disable([
   'autolink',
 ]);
 
+export function OptionalLink({ href, className, children }) {
+  return href ? <a className={className} href={href}>{children}</a> :
+    <span className={className} role="link" aria-disabled="true">{children}</span>;
+}
+
 export function Prose({ body }) {
   if (!body) return null;
   return (

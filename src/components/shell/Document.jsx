@@ -1,4 +1,5 @@
 import { routes } from '../../config/routes.js';
+import { OptionalLink } from '../ui/primitives.jsx';
 
 function Navigation({ urls, current }) {
   return (
@@ -39,6 +40,9 @@ export function SiteHeader({ site, urls, current }) {
           </summary>
           <Navigation urls={urls} current={current} />
         </details>
+        {current === 'events' && (
+          <OptionalLink className="button events-header-join" href={site.joinUrl}>Join Club</OptionalLink>
+        )}
       </div>
     </header>
   );
@@ -109,6 +113,7 @@ export function Document({ site, urls, current, path, page, children }) {
         <link rel="stylesheet" href={urls.href('/styles/tokens.css')} />
         <link rel="stylesheet" href={urls.href('/styles/base.css')} />
         <link rel="stylesheet" href={urls.href('/styles/presentation.css')} />
+        {current === 'events' && <link rel="stylesheet" href={urls.href('/styles/events.css')} />}
         {current === 'home' && (
           <script src={urls.href('/effects/hero-shader.js')} defer />
         )}
@@ -119,7 +124,7 @@ export function Document({ site, urls, current, path, page, children }) {
           />
         )}
       </head>
-      <body>
+      <body data-page={current}>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
