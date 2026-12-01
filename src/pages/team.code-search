@@ -1,0 +1,92 @@
+# Query: team
+# ContextLines: 1
+
+24 results - 2 files
+
+C:\Users\kappa\Downloads\AWS_SBG_GRIET-Mani\AWS_SBG_GRIET-Mani\src\pages\About.jsx:
+  58              </ActionLink>
+  59:             <ActionLink href={urls.href('/team/')}>Meet the team</ActionLink>
+  60              <ActionLink href={urls.href('/contact/')}>Contact</ActionLink>
+
+C:\Users\kappa\Downloads\AWS_SBG_GRIET-Mani\AWS_SBG_GRIET-Mani\src\pages\Team.jsx:
+   74  
+   75: export default function Team() {Example team profile
+   76    return (
+   77:     <div className="aws-team-page">
+   78        <style>{`
+   79:         .aws-team-page {
+   80            background: #050505;
+
+   86  
+   87:         .aws-team-header {
+   88            text-align: center;
+
+   91  
+   92:         .aws-team-header .aws-label {
+   93            color: #ff9900;
+
+   99  
+  100:         .aws-team-header h1 {
+  101            font-size: clamp(32px, 5vw, 48px);
+
+  105  
+  106:         .aws-team-header h1 span {
+  107            color: #ff9900;
+
+  109  
+  110:         .aws-team-header p {
+  111            color: #a5a5a5;
+
+  137  
+  138:         .aws-team-grid {
+  139            display: grid;
+
+  217  
+  218:         .aws-team-footer {
+  219            text-align: center;
+
+  224  
+  225:         .aws-team-footer h2 {
+  226            font-size: 24px;
+
+  229  
+  230:         .aws-team-footer span {
+  231            color: #ff9900;
+
+  233  
+  234:         .aws-team-footer p {
+  235            color: #999999;
+
+  239          @media (max-width: 700px) {
+  240:           .aws-team-page {
+  241              padding: 45px 15px 60px;
+
+  243  
+  244:           .aws-team-grid {
+  245              grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  267          @media (max-width: 360px) {
+  268:           .aws-team-grid {
+  269              grid-template-columns: 1fr;
+
+  273  
+  274:       <header className="aws-team-header">
+  275          <div className="aws-label">AWS Student Builder Group · GRIET</div>
+  276          <h1>
+  277:           Meet Our <span>Team</span>
+  278          </h1>
+
+  302  
+  303:         <div className="aws-team-grid">
+  304            {members.slice(0, 1).map((member) => (
+
+  313          <h2 className="aws-section-title">
+  314:           Core <span>Team</span>
+  315          </h2>
+  316  
+  317:         <div className="aws-team-grid">
+  318            {members.slice(1).map((member) => (
+
+  323  
+  324:       <footer className="aws-team-footer">
+  325          <h2>
