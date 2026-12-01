@@ -2,7 +2,7 @@
 
 ## Updating club content
 
-In `src/content/site/main.md`, set `joinUrl` for the Events page’s **Join Club** button and `eventJoinUrl` for its **Join Now** button. Paste the Google Form’s HTTPS response link between the quotes. Leave the value as `""` to keep that button inactive. Use an event’s own `registrationUrl` and `closesAt` fields for its **Register Now** link.
+Use an event’s `registrationUrl` and `closesAt` fields for its **Register Now** link. To add an approved event photo, set the event’s optional `cover` fields `src`, `alt`, `width`, and `height`. Store cover files under `public/images/` and write their paths as `/images/filename.jpg` in the event record.
 
 Each published event, resource, person and album goes in its corresponding directory under `src/content`. Use one Markdown file per record with YAML front matter. For collection records, set the kebab-case filename to match the `id` and quote date and timestamp values. The content validator accepts only HTTPS destinations in URL fields. The root settings file defines the institutional identity, approved contact channel, active term and optional Home image.
 

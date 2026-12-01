@@ -66,6 +66,7 @@ for (const base of ['', '/aws_griet']) {
           BASE_PATH: base,
           SITE_ORIGIN: 'https://example.test',
           NODE_ENV: 'production',
+          PRESENTATION_DEMO: '0',
           HOST: '127.0.0.1',
           PORT: '0',
         },
@@ -151,6 +152,11 @@ for (const base of ['', '/aws_griet']) {
 
       const sitemap = await request(base + '/sitemap.xml');
       assert.equal((await sitemap.text()).match(/<loc>/g).length, 7);
+
+      const events = await request(base + '/events/?q=bedrock&topic=genai');
+      const eventsHtml = await events.text();
+      assert.match(eventsHtml, /value="genai"[^>]*aria-pressed="true"[^>]*>Generative AI/);
+      assert.doesNotMatch(eventsHtml, /events-bootcamp\.jpg|>Contact<|Join Club/);
 
       const robots = await request('/robots.txt');
       assert.match(

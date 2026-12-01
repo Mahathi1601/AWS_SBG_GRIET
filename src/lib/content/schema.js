@@ -50,7 +50,6 @@ export const schemas = {
       .or(z.object({ url: https }))
       .optional(),
     joinUrl: z.literal('').transform(() => undefined).or(https).optional(),
-    eventJoinUrl: z.literal('').transform(() => undefined).or(https).optional(),
     resourceFallbackUrl: https.optional(),
     hero: media.optional(),
     socials: z
@@ -87,6 +86,7 @@ export const schemas = {
       startAt: instant,
       endAt: instant,
       venueLabel: text,
+      cover: media.pick({ src: true, alt: true, width: true, height: true }).optional(),
       topic: z.enum(['cloud', 'genai', 'serverless']).optional(),
       format: text.optional(),
       speaker: text.optional(),

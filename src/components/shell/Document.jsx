@@ -1,11 +1,10 @@
 import { routes } from '../../config/routes.js';
-import { OptionalLink } from '../ui/primitives.jsx';
 
 function Navigation({ urls, current }) {
   return (
     <nav aria-label="Main navigation">
       <ul className="nav-links">
-        {routes.map((route) => (
+        {routes.filter(route => current !== 'events' || route.key !== 'contact').map((route) => (
           <li key={route.key}>
             <a
               href={urls.href(route.path)}
@@ -40,15 +39,12 @@ export function SiteHeader({ site, urls, current }) {
           </summary>
           <Navigation urls={urls} current={current} />
         </details>
-        {current === 'events' && (
-          <OptionalLink className="button events-header-join" href={site.joinUrl}>Join Club</OptionalLink>
-        )}
       </div>
     </header>
   );
 }
 
-export function SiteFooter({ site, urls }) {
+export function SiteFooter({ site, urls, current }) {
   return (
     <footer className="site-footer closing">
       <div className="container wrap footer-grid">
@@ -58,14 +54,14 @@ export function SiteFooter({ site, urls }) {
         </div>
         <nav aria-label="Footer navigation">
           <ul className="footer-links">
-            {routes.map((route) => (
+            {routes.filter(route => current !== 'events' || route.key !== 'contact').map((route) => (
               <li key={route.key}>
                 <a href={urls.href(route.path)}>{route.label}</a>
               </li>
             ))}
           </ul>
         </nav>
-        <p className="photo-credits">
+        {current !== 'events' && <p className="photo-credits">
           Campus image from the{' '}
           <a href="https://sushmitha1912.github.io/aws_griet/">GRIET club demo</a>.
           {urls.demo && (
@@ -74,7 +70,7 @@ export function SiteFooter({ site, urls }) {
               Sample photography from <a href="https://unsplash.com/">Unsplash</a>.
             </>
           )}
-        </p>
+        </p>}
       </div>
     </footer>
   );
@@ -132,7 +128,7 @@ export function Document({ site, urls, current, path, page, children }) {
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
-        <SiteFooter site={site} urls={urls} />
+        <SiteFooter site={site} urls={urls} current={current} />
       </body>
     </html>
   );

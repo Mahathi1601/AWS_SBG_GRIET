@@ -65,6 +65,7 @@ export function loadContent(root, publicRoot) {
 
   const media = [
     site.hero,
+    ...data.events.map((event) => event.cover),
     ...data.people.map((person) => person.portrait),
     ...data.albums.flatMap((album) => album.photos),
   ];
