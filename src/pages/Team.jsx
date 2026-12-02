@@ -194,7 +194,7 @@ function Group({ group }) {
   );
 }
 
-export default function Team() {
+export default function Team({ urls }) {
   return (
     <div id="aws-team-page" className="aws-team-page">
       <svg className="aws-cloud" viewBox="0 0 220 120" aria-hidden="true">
@@ -233,9 +233,18 @@ export default function Team() {
           ))}
         </nav>
 
-        {groups.map((g) => (
-          <Group key={g.id} group={g} />
-        ))}
+       {groups.map((g) => (
+  <Group
+    key={g.id}
+    group={{
+      ...g,
+      members: g.members.map((m) => ({
+        ...m,
+        image: urls.href(m.image),
+      })),
+    }}
+  />
+))}
       </div>
     </div>
   );

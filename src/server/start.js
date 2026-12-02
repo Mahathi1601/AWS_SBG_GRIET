@@ -1,3 +1,4 @@
+
 import { resolve } from 'node:path';
 import { createApp } from './app.js';
 import { loadContent } from '../lib/content/load.js';
@@ -13,8 +14,14 @@ const server = createApp({ content, publicRoot, urls }).listen(
   port,
   host,
   () => {
+    const address = server.address();
+    const actualPort =
+      typeof address === 'object' && address !== null
+        ? address.port
+        : port;
+
     console.log(
-      `Local: http://localhost:${port}${urls.href('/')}`
+      `Local: http://localhost:${actualPort}${urls.href('/')}`
     );
   }
 );
