@@ -1,0 +1,268 @@
+/* ===== Team page: dark, orange, "Meet the Builders" ===== */
+#aws-team-page {
+  --aws-orange: #ff9900;
+  --aws-orange-soft: #ffd18a;
+  --aws-bg: #07090d;
+  --aws-card-1: #14181f;
+  --aws-card-2: #0b0e13;
+  --aws-muted: #aab0bb;
+  --aws-line: rgba(255, 255, 255, .14);
+  --aws-head: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --aws-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --aws-nav-h: 80px;   /* height of your site navbar: change this if the buttons sit too low or too high */
+  --aws-pad: clamp(18px, 5vw, 64px);
+
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 64px var(--aws-pad) 80px;
+  box-sizing: border-box;
+  overflow-x: clip;
+  overflow-y: visible;
+  color: #f6f7f9;
+  font: 16px/1.6 var(--aws-body);
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(255, 153, 0, .16), transparent 55%),
+    var(--aws-bg);
+}
+#aws-team-page *,
+#aws-team-page *::before,
+#aws-team-page *::after { box-sizing: border-box; }
+#aws-team-page a,
+#aws-team-page a:hover,
+#aws-team-page a:visited { text-decoration: none !important; color: inherit; }
+#aws-team-page :focus-visible { outline: 3px solid var(--aws-orange); outline-offset: 3px; border-radius: 10px; }
+
+#aws-team-page .aws-inner { position: relative; z-index: 1; width: 100%; min-width: 0; max-width: 1240px; margin: 0 auto; }
+
+/* ----- decoration ----- */
+#aws-team-page .aws-cloud { position: absolute; top: 78px; right: -24px; width: 230px; opacity: .85; pointer-events: none; fill: none; stroke: var(--aws-orange); stroke-width: 2.6; stroke-linecap: round; }
+#aws-team-page .aws-dots { position: absolute; width: 74px; height: 92px; pointer-events: none; opacity: .7; background: radial-gradient(var(--aws-orange) 1.6px, transparent 2px) 0 0 / 18px 18px; }
+#aws-team-page .aws-dots-1 { top: 56px; left: 14px; }
+#aws-team-page .aws-dots-2 { right: 30px; top: 640px; width: 92px; height: 70px; }
+#aws-team-page .aws-sparks { position: absolute; right: calc(var(--aws-pad) + 70px); top: 330px; width: 60px; pointer-events: none; fill: none; stroke: var(--aws-orange); stroke-width: 3.5; stroke-linecap: round; }
+#aws-team-page .aws-tri { position: absolute; pointer-events: none; }
+#aws-team-page .aws-tri-r { right: 0; bottom: 6%; width: 34%; height: 46%; background: linear-gradient(200deg, rgba(255,120,0,.55), rgba(255,120,0,0) 70%); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+#aws-team-page .aws-tri-l { left: 0; top: 42%; width: 90px; height: 150px; background: linear-gradient(90deg, rgba(255,120,0,.6), transparent); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+/* ----- header ----- */
+#aws-team-page .aws-head { text-align: center; margin: 0 0 38px; }
+#aws-team-page .aws-head h1 { margin: 0 0 14px; color: #fff; font: 800 clamp(38px, 6vw, 64px)/1.1 var(--aws-head); letter-spacing: -.01em; }
+#aws-team-page .aws-head h1 span { color: var(--aws-orange); }
+#aws-team-page .aws-head p { margin: 0 auto; max-width: 560px; color: var(--aws-muted); font-size: 17px; }
+
+/* ----- filter pills ----- */
+html { scroll-behavior: smooth; }
+#aws-team-page { scroll-margin-top: var(--aws-nav-h); }
+#aws-team-page .aws-group { scroll-margin-top: calc(var(--aws-nav-h) + 96px); }
+
+/* filter bar: stays under the navbar while you scroll (CSS only) */
+#aws-team-page .aws-pills {
+  position: sticky; top: var(--aws-nav-h); z-index: 50;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+  margin: 0 calc(var(--aws-pad) * -1) 40px; padding: 12px var(--aws-pad);
+  background: rgba(7, 9, 13, .7);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+#aws-team-page .aws-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none !important;
+  appearance: none; -webkit-appearance: none;
+  padding: 15px 28px; border-radius: 999px;
+  border: 1px solid var(--aws-line);
+  background: linear-gradient(180deg, #1a1d23, #101318);
+  color: #f6f7f9; font: 600 16px/1 var(--aws-head);
+  cursor: pointer; transition: border-color .2s, transform .2s;
+}
+#aws-team-page a.aws-pill:hover { border-color: rgba(255,153,0,.7); transform: translateY(-2px); }
+#aws-team-page:not(:has(.aws-group:target)) a.aws-pill[data-filter="all"],
+#aws-team-page:has(#aws-section-leader:target) a.aws-pill[data-filter="leader"],
+#aws-team-page:has(#aws-section-management:target) a.aws-pill[data-filter="management"],
+#aws-team-page:has(#aws-section-leads:target) a.aws-pill[data-filter="leads"] {
+  background: linear-gradient(135deg, #ffa81f, #f08400);
+  border-color: var(--aws-orange); color: #1a0f00;
+  box-shadow: 0 6px 22px rgba(255,153,0,.25);
+}
+
+/* ----- sections ----- */
+#aws-team-page .aws-group { width: 100%; min-width: 0; margin: 0 0 58px; }
+#aws-team-page .aws-group:last-child { margin-bottom: 25vh; }
+#aws-team-page .aws-gh { display: flex; align-items: center; gap: 16px; margin: 0 0 28px; }
+#aws-team-page .aws-gh svg { width: 36px; height: 36px; flex: none; fill: none; stroke: var(--aws-orange); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#aws-team-page .aws-gh h2 { margin: 0; color: #fff; font: 700 clamp(26px, 3.4vw, 34px)/1.2 var(--aws-head); }
+#aws-team-page .aws-gh i { flex: 0 1 380px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--aws-orange), rgba(255,153,0,0)); }
+#aws-team-page .aws-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; width: 100%; max-width: 960px; margin: 0 auto; }
+#aws-team-page .aws-grid > .aws-card { flex: 0 0 calc((100% - 48px) / 3); max-width: calc((100% - 48px) / 3); min-width: 0; }
+
+/* ----- member card ----- */
+#aws-team-page .aws-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 30px 18px 24px; border-radius: 24px;
+  border: 1.5px solid rgba(255,153,0,.5);
+  background: linear-gradient(160deg, var(--aws-card-1), var(--aws-card-2));
+  box-shadow: 0 14px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+#aws-team-page .aws-card:hover { transform: translateY(-6px); border-color: var(--aws-orange); box-shadow: 0 18px 40px rgba(255,153,0,.14); }
+
+#aws-team-page .aws-ph {
+  position: relative; display: grid; place-items: center;
+  width: 136px; height: 136px; min-width: 136px; margin: 0 0 20px;
+  border-radius: 50%; border: 3px solid var(--aws-orange);
+  background: radial-gradient(circle at 50% 35%, #2a2f38, #14171d);
+  box-shadow: 0 0 24px rgba(255,153,0,.45);
+  overflow: hidden;
+}
+#aws-team-page .aws-ph-fallback { color: var(--aws-orange); font: 800 44px/1 var(--aws-head); }
+#aws-team-page .aws-ph img {
+  position: absolute; inset: 0; display: block;
+  width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: center top; border-radius: 50%;
+}
+
+#aws-team-page .aws-card h3 { margin: 0 0 12px; color: #fff; font: 700 21px/1.25 var(--aws-head); overflow-wrap: anywhere; }
+#aws-team-page .aws-role {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  max-width: 100%; padding: 8px 18px;
+  border: 1.5px solid rgba(255,153,0,.75); border-radius: 999px;
+  background: rgba(255,153,0,.06); color: var(--aws-orange-soft);
+  font: 600 15px/1.2 var(--aws-body);
+}
+#aws-team-page .aws-role svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--aws-orange-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+#aws-team-page .aws-soc { display: flex; gap: 12px; margin-top: auto; padding-top: 20px; }
+#aws-team-page .aws-soc a {
+  display: grid; place-items: center; width: 42px; height: 38px;
+  border-radius: 10px; border: 1px solid var(--aws-line); background: #161a21;
+  color: #fff; font: 800 20px/1 Arial, sans-serif; letter-spacing: -1px;
+  transition: border-color .2s, transform .2s;
+}
+#aws-team-page .aws-soc a:hover { border-color: var(--aws-orange); transform: translateY(-3px); }
+
+/* ----- responsive ----- */
+@media (max-width: 1100px) {
+  #aws-team-page .aws-grid > .aws-card { flex-basis: calc((100% - 48px) / 3); max-width: calc((100% - 48px) / 3); }
+  #aws-team-page .aws-cloud { width: 170px; }
+}
+@media (max-width: 780px) {
+  #aws-team-page .aws-grid { gap: 16px; }
+  #aws-team-page .aws-grid > .aws-card { flex-basis: calc((100% - 16px) / 2); max-width: calc((100% - 16px) / 2); }
+  #aws-team-page .aws-cloud, #aws-team-page .aws-sparks, #aws-team-page .aws-dots-2 { display: none; }
+  #aws-team-page .aws-ph { width: 112px; height: 112px; min-width: 112px; }
+  #aws-team-page .aws-ph-fallback { font-size: 36px; }
+  #aws-team-page .aws-card h3 { font-size: 18px; }
+  #aws-team-page .aws-gh i { flex: 1; }
+  #aws-team-page .aws-pills { gap: 10px; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-bottom: 28px; }
+  #aws-team-page .aws-pills::-webkit-scrollbar { display: none; }
+  #aws-team-page .aws-pill { flex-shrink: 0; }
+  #aws-team-page .aws-pill { padding: 12px 18px; font-size: 14px; }
+}
+@media (max-width: 480px) {
+  #aws-team-page .aws-grid > .aws-card { flex-basis: 100%; max-width: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #aws-team-page * { transition: none !important; }
+}
+/* Highlight the clicked filter button in orange */
+#aws-team-page a.aws-pill:focus,
+#aws-team-page a.aws-pill:active {
+  background: linear-gradient(135deg, #ffa81f, #f08400) !important;
+  border-color: #ff9900 !important;
+  color: #1a0f00 !important;
+  box-shadow: 0 6px 22px rgba(255, 153, 0, .25) !important;
+  outline: none;
+}
+
+/* While another button is clicked, "All Members" goes back to normal */
+/* Filter buttons: normal position, no floating, no dark background */
+#aws-team-page .aws-pills {
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  margin: 0 0 40px !important;
+  padding: 4px 0 !important;
+}
+
+/* No floating bar anymore, so sections need less space above them when you click a button */
+#aws-team-page .aws-group {
+  scroll-margin-top: calc(var(--aws-nav-h) + 24px) !important;
+}
+
+/* AWS CLOUD WATERMARK */
+#aws-team-page::before {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 350px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.07;
+
+  background:
+    radial-gradient(circle closest-side, #ff9900 98%, transparent 100%) 60px 200px / 120px 120px no-repeat,
+    radial-gradient(circle closest-side, #ff9900 98%, transparent 100%) 420px 200px / 120px 120px no-repeat,
+    linear-gradient(#ff9900, #ff9900) 120px 200px / 360px 120px no-repeat,
+    radial-gradient(circle closest-side, #ff9900 98%, transparent 100%) 100px 110px / 170px 170px no-repeat,
+    radial-gradient(circle closest-side, #ff9900 98%, transparent 100%) 190px 30px / 240px 240px no-repeat,
+    radial-gradient(circle closest-side, #ff9900 98%, transparent 100%) 340px 90px / 170px 170px no-repeat;
+}
+
+/* AWS LOGO INSIDE THE CLOUD */
+#aws-team-page::after {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 250px;
+  height: 130px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+
+  background-image: url("/images/aws-watermark.svg.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.65;
+}
+
+@media (max-width: 780px) {
+  #aws-team-page::before {
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+
+  #aws-team-page::after {
+    width: 160px;
+    height: 90px;
+  }
+}
+#aws-team-page {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Cloud watermark */
+#aws-team-page::before {
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* AWS logo watermark */
+#aws-team-page::after {
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* All actual page content */
+#aws-team-page > * {
+  position: relative;
+  z-index: 1;
+}
