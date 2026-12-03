@@ -1,66 +1,257 @@
-import {
-  ActionLink,
-  MediaFigure,
-  PageIntro,
-  Prose,
-} from '../components/ui/primitives.jsx';
-import { DemoLeader } from '../components/content/PresentationExamples.jsx';
+import { ActionLink } from '../components/ui/primitives.jsx';
 
-export default function About({ page, site, urls }) {
+const leaders = [
+  {
+    name: 'Dr. J. Praveen',
+    role: 'Principal at Gokaraju Rangaraju Institute of Engineering and Technology',
+    photo: '/images/AWS PRINCIPAL.jpeg'
+  },
+  {
+    name: 'Dr. A. Vinay Kumar',
+    role: 'Dean Student Affairs - GRIET',
+    photo: '/images/AWS DSA.jpeg'
+  },
+  {
+    name: 'Dr. G. Karuna',
+    role: 'Head of the Department - AIML',
+    photo: '/images/AWS HOD.jpeg'
+  },
+  {
+    name: 'Dr. Swetha',
+    role: 'Faculty Coordinator AIML',
+    photo: '/images/AWS COORDINATOR.jpeg'
+  }
+];
+
+const activities = [
+  {
+    icon: '💻',
+    title: 'Workshops & Trainings',
+    description:
+      'Hands-on sessions on AWS services and cloud technologies.'
+  },
+  {
+    icon: '</>',
+    title: 'Hackathons & Buildathons',
+    description:
+      'Collaborative events to ideate, build and solve real-world problems.'
+  },
+  {
+    icon: '☁',
+    title: 'Projects & Innovation',
+    description:
+      'Encouraging students to build cloud-based solutions.'
+  },
+  {
+    icon: '👥',
+    title: 'Community & Learning',
+    description:
+      'A platform to learn, share, and grow together.'
+  }
+];
+
+export default function About({ urls }) {
   return (
-    <>
-      <PageIntro page={page} />
-      <div className="container section">
-        <section className="intro-grid">
-          <div>
-            <h2>Our purpose</h2>
-            <p className="meta">{site.institutionName}</p>
-          </div>
-          <div>
-            {page.mission && <p>{page.mission}</p>}
-            <Prose body={page.body} />
-            <MediaFigure image={site.hero} urls={urls} />
-          </div>
-        </section>
+    <div className="about-page">
 
-        {urls.demo && (
-          <section className="section-gap">
-            <h2>Club leadership</h2>
-            <DemoLeader urls={urls} />
-          </section>
-        )}
+      {/* HERO SECTION */}
+      <section className="about-hero">
 
-        {!!page.activities.length && (
-          <section className="panel section-gap">
-            <h2>What members do</h2>
-            {page.activities.map((activity) => (
-              <div key={activity.title}>
-                <h3>{activity.title}</h3>
-                <p>{activity.description}</p>
-              </div>
-            ))}
-          </section>
-        )}
+        <div className="hero-content">
+          <span className="hero-line"></span>
 
-        <section className="panel section-gap">
-          <h2>Taking part</h2>
+          <h1>
+            About <span>Us</span>
+          </h1>
+
           <p>
-            {page.participation ||
-              'Check Events for published event details and Contact for membership enquiries.'}
+            The AWS Student Builder Group at Gokaraju Rangaraju
+            Institute of Engineering and Technology is a student-driven
+            community that empowers learners to build, innovate,
+            and grow with AWS technologies.
           </p>
-          <p>
-            The wider AWS Student Builder Groups program connects students who
-            want to explore cloud technology on campus.
-          </p>
-          <div className="actions">
-            <ActionLink href="https://builder.aws.com/community/student-builder-groups">
-              Explore the AWS program
+
+          <div className="hero-buttons">
+            <ActionLink href={urls.href('/events/')}>
+              ▦ Explore Events
             </ActionLink>
-            <ActionLink href={urls.href('/team/')}>Meet the team</ActionLink>
-            <ActionLink href={urls.href('/contact/')}>Contact</ActionLink>
           </div>
-        </section>
-      </div>
-    </>
+        </div>
+
+        {/* AWS CAMPUS ILLUSTRATION */}
+        <div className="hero-illustration" aria-hidden="true">
+
+          <div className="cloud-icon">☁</div>
+          <div className="aws-label">aws</div>
+
+          <div className="campus-illustration">
+            <div className="campus-roof"></div>
+
+            <div className="campus-building">
+              <h3>Gokaraju Rangaraju</h3>
+              <p>Institute of Engineering and Technology</p>
+
+              <div className="campus-windows">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+
+            <div className="campus-ground"></div>
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* MISSION AND VISION */}
+      <section className="mission-vision">
+
+        <article className="vision-card">
+          <div className="vision-icon">🎯</div>
+
+          <div>
+            <h2>Our Mission</h2>
+            <p>
+              To build a vibrant learning community that empowers
+              students with cloud computing skills, real-world
+              experience, and innovation using AWS technologies.
+            </p>
+          </div>
+        </article>
+
+        <article className="vision-card">
+          <div className="vision-icon">◎</div>
+
+          <div>
+            <h2>Our Vision</h2>
+            <p>
+              To be a leading student community at Gokaraju
+              Rangaraju Institute of Engineering and Technology
+              that fosters cloud innovation, nurtures technical
+              talent, and creates real-world impact through AWS.
+            </p>
+          </div>
+        </article>
+
+      </section>
+
+
+      {/* ABOUT THE CLUB */}
+      <section className="club-about">
+
+        <div className="club-description">
+
+          <p className="eyebrow">WHO WE ARE</p>
+
+          <h2>
+            About <span>the Club</span>
+          </h2>
+
+          <p>
+            The AWS Student Builder Group at Gokaraju Rangaraju
+            Institute of Engineering and Technology (GRIET),
+            Hyderabad, is a student-driven technical community
+            focused on promoting cloud computing, innovation,
+            and emerging technologies. It provides a platform
+            for students to explore AWS technologies and develop
+            their technical skills.
+          </p>
+
+          <p>
+            Through workshops, hands-on training, seminars,
+            hackathons, and technical competitions, the club
+            encourages students to gain practical experience,
+            work on projects, improve problem-solving abilities,
+            and collaborate with fellow learners.
+          </p>
+
+          <p>
+            Our goal is to build a strong learning community
+            that promotes creativity, teamwork, and continuous
+            growth while preparing students for future
+            opportunities in the technology industry.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      {/* WHAT WE DO */}
+      <section className="what-we-do">
+
+        <div className="section-heading">
+          <span>▱</span>
+          <h2>What We Do</h2>
+          <div className="heading-line"></div>
+        </div>
+
+        <div className="activities-grid">
+
+          {activities.map((activity) => (
+            <article
+              className="activity-card"
+              key={activity.title}
+            >
+              <div className="activity-icon">
+                {activity.icon}
+              </div>
+
+              <h3>{activity.title}</h3>
+
+              <p>{activity.description}</p>
+            </article>
+          ))}
+
+        </div>
+
+      </section>
+
+
+      {/* CLUB LEADERSHIP */}
+      <section className="leadership-section">
+
+        <div className="section-heading">
+          <span>♟</span>
+          <h2>Club Leadership</h2>
+          <div className="heading-line"></div>
+        </div>
+
+        <div className="leadership-grid">
+
+          {leaders.map((leader) => (
+            <article
+              className="leader-card"
+              key={leader.name}
+            >
+
+              <div className="leader-image-wrapper">
+                <img
+                  src={urls.href(leader.photo)}
+                  alt=""
+                  className="leader-photo"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="leader-details">
+                <h3>{leader.name}</h3>
+                <p>{leader.role}</p>
+              </div>
+
+            </article>
+          ))}
+
+        </div>
+
+      </section>
+
+
+    </div>
   );
 }

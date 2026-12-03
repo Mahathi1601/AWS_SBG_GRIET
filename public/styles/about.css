@@ -1,0 +1,651 @@
+/* =========================================
+   ABOUT PAGE - MAIN
+========================================= */
+
+.about-page {
+  --aws-orange: #ff9900;
+  --aws-yellow: #ffb13b;
+  --background: #061126;
+  --card-bg: #111d32;
+  --text: #f8fafc;
+  --muted: #d0d7e2;
+
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 45px 50px 65px;
+  color: var(--text);
+  background: var(--background);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.about-page *,
+.about-page *::before,
+.about-page *::after {
+  box-sizing: border-box;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page p {
+  margin-top: 0;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.about-page .about-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 320px;
+  padding: 25px 15px 45px;
+}
+
+.about-page .hero-content {
+  max-width: 580px;
+}
+
+.about-page .hero-line {
+  display: block;
+  width: 58px;
+  height: 7px;
+  background: var(--aws-orange);
+  margin-bottom: 15px;
+}
+
+.about-page .hero-content h1 {
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.about-page .hero-content h1 span,
+.about-page .club-description h2 span {
+  color: var(--aws-orange);
+}
+
+.about-page .hero-content p {
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.about-page .hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.about-page .hero-buttons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 23px;
+  min-height: 45px;
+  border: 1px solid var(--aws-orange);
+  border-radius: 30px;
+  background: var(--aws-orange);
+  color: #101827;
+  text-decoration: none;
+  font-weight: 750;
+  transition: 0.3s ease;
+}
+
+.about-page .hero-buttons a:hover {
+  background: transparent;
+  color: var(--aws-orange);
+  transform: translateY(-3px);
+}
+
+
+/* =========================================
+   HERO ILLUSTRATION
+========================================= */
+
+.about-page .hero-illustration {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--aws-orange);
+  padding: 20px;
+}
+
+.about-page .cloud-icon {
+  font-size: 95px;
+  line-height: 1;
+  text-shadow: 0 0 25px rgba(255, 153, 0, 0.3);
+}
+
+.about-page .aws-label {
+  position: absolute;
+  top: 78px;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+}
+
+.about-page .campus-illustration {
+  width: 85%;
+  max-width: 420px;
+  position: relative;
+  margin-top: -5px;
+  text-align: center;
+}
+
+.about-page .campus-roof {
+  width: 100%;
+  height: 15px;
+  border: 2px solid var(--aws-orange);
+  transform: skewY(-3deg);
+  margin-bottom: 5px;
+}
+
+.about-page .campus-building {
+  border: 2px solid var(--aws-orange);
+  padding: 12px;
+  min-height: 90px;
+  background: rgba(255, 153, 0, 0.04);
+}
+
+.about-page .campus-building h3 {
+  font-size: 14px;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.about-page .campus-building p {
+  font-size: 11px;
+  color: var(--aws-yellow);
+  margin: 0;
+}
+
+.about-page .campus-windows {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.about-page .campus-windows span {
+  height: 25px;
+  width: 32px;
+  border: 1px solid var(--aws-orange);
+}
+
+.about-page .campus-ground {
+  height: 3px;
+  width: 110%;
+  margin-left: -5%;
+  background: var(--aws-orange);
+}
+
+
+/* =========================================
+   MISSION AND VISION
+========================================= */
+
+.about-page .mission-vision {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 20px 0 65px;
+}
+
+.about-page .vision-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 28px;
+  min-height: 155px;
+  border: 1.5px solid var(--aws-orange);
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 153, 0, 0.12),
+      transparent 65%
+    ),
+    var(--card-bg);
+  transition: 0.3s ease;
+}
+
+.about-page .vision-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 153, 0, 0.1);
+}
+
+.about-page .vision-icon {
+  min-width: 70px;
+  font-size: 48px;
+  text-align: center;
+  color: var(--aws-orange);
+}
+
+.about-page .vision-card h2 {
+  color: white;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.about-page .vision-card p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+
+/* =========================================
+   ABOUT THE CLUB
+   FULL WIDTH - NO EMPTY IMAGE SPACE
+========================================= */
+
+.about-page .club-about {
+  display: block;
+  width: 100%;
+  margin: 45px 0 65px;
+  padding: 38px 42px;
+  border: 1px solid #39465a;
+  border-left: 4px solid var(--aws-orange);
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 153, 0, 0.09),
+      transparent 65%
+    ),
+    var(--card-bg);
+}
+
+.about-page .club-description {
+  width: 100%;
+  max-width: 1100px;
+  padding: 0;
+  border: none;
+}
+
+.about-page .club-description .eyebrow {
+  color: var(--aws-orange);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.about-page .club-description h2 {
+  font-size: clamp(30px, 3.5vw, 40px);
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.about-page .club-description p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.about-page .club-description p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.about-page .section-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.about-page .section-heading > span {
+  color: var(--aws-orange);
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.about-page .section-heading h2 {
+  font-size: 30px;
+  font-weight: 800;
+  color: white;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.about-page .heading-line {
+  height: 2px;
+  flex: 1;
+  background: linear-gradient(
+    90deg,
+    var(--aws-orange),
+    transparent
+  );
+}
+
+
+/* =========================================
+   WHAT WE DO
+========================================= */
+
+.about-page .what-we-do {
+  width: 100%;
+  margin: 55px 0 65px;
+}
+
+.about-page .activities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.about-page .activity-card {
+  min-width: 0;
+  min-height: 190px;
+  text-align: center;
+  padding: 22px 16px;
+  border: 1px solid #39465a;
+  border-radius: 17px;
+  background: var(--card-bg);
+  transition: 0.3s ease;
+}
+
+.about-page .activity-card:hover {
+  border-color: var(--aws-orange);
+  transform: translateY(-7px);
+  box-shadow: 0 10px 25px rgba(255, 153, 0, 0.1);
+}
+
+.about-page .activity-icon {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--aws-orange);
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px rgba(255, 153, 0, 0.4);
+}
+
+.about-page .activity-card h3 {
+  color: white;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.about-page .activity-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+
+/* =========================================
+   CLUB LEADERSHIP
+   EQUAL HEIGHT AND WIDTH CARDS
+========================================= */
+
+.about-page .leadership-section {
+  width: 100%;
+  margin: 55px 0 65px;
+}
+
+.about-page .leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* Equal-sized cards */
+
+.about-page .leader-card {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  text-align: center;
+  border: 1px solid #39465a;
+  border-radius: 18px;
+  background: var(--card-bg);
+
+  display: grid;
+  grid-template-rows: 230px minmax(145px, 1fr);
+  gap: 0;
+
+  overflow: hidden;
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.about-page .leader-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--aws-orange);
+  box-shadow: 0 12px 30px rgba(255, 153, 0, 0.13);
+}
+
+/* Uniform image frame */
+
+.about-page .leader-image-wrapper {
+  width: 100%;
+  height: 230px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: transparent;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Fill the image frame without leaving gaps around the photo */
+
+.about-page .leader-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.3s ease;
+}
+
+.about-page .leader-card:hover .leader-photo {
+  transform: scale(1.02);
+}
+
+/* Equal details area */
+
+.about-page .leader-details {
+  width: 100%;
+  min-width: 0;
+  min-height: 145px;
+  padding: 12px 5px 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.about-page .leader-details h3 {
+  width: 100%;
+  min-height: 28px;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+.about-page .leader-details p {
+  width: 100%;
+  color: var(--aws-orange);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .about-page {
+    padding: 35px 30px 55px;
+  }
+
+  .about-page .activities-grid,
+  .about-page .leadership-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-page .leadership-grid {
+    grid-auto-rows: 1fr;
+  }
+
+  .about-page .leader-card {
+    grid-template-rows: 250px minmax(130px, 1fr);
+  }
+
+  .about-page .leader-image-wrapper {
+    height: 250px;
+  }
+
+  .about-page .vision-card {
+    padding: 20px;
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .about-page {
+    padding: 25px 18px 45px;
+  }
+
+  .about-page .about-hero,
+  .about-page .mission-vision {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .about-hero {
+    gap: 10px;
+  }
+
+  .about-page .hero-illustration {
+    min-height: 200px;
+  }
+
+  .about-page .mission-vision {
+    gap: 18px;
+    margin-bottom: 45px;
+  }
+
+  .about-page .club-about {
+    padding: 28px 22px;
+    margin: 40px 0;
+  }
+
+  .about-page .club-description h2 {
+    font-size: 30px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+
+  .about-page .activities-grid,
+  .about-page .leadership-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .leadership-grid {
+    grid-auto-rows: auto;
+  }
+
+  .about-page .leader-card {
+    height: auto;
+    grid-template-rows: 280px auto;
+  }
+
+  .about-page .leader-image-wrapper {
+    height: 280px;
+  }
+
+  .about-page .leader-details {
+    min-height: 110px;
+  }
+
+  .about-page .hero-content h1 {
+    font-size: 43px;
+  }
+
+  .about-page .hero-content p {
+    font-size: 15px;
+  }
+
+  .about-page .hero-buttons {
+    flex-direction: column;
+  }
+
+  .about-page .hero-buttons a {
+    width: 100%;
+  }
+
+  .about-page .vision-card {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 14px;
+  }
+
+  .about-page .vision-icon {
+    min-width: 45px;
+    font-size: 34px;
+  }
+
+  .about-page .vision-card h2 {
+    font-size: 22px;
+  }
+
+  .about-page .section-heading h2 {
+    font-size: 23px;
+  }
+
+  .about-page .section-heading {
+    gap: 10px;
+  }
+
+}

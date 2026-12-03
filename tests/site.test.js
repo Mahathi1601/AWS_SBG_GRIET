@@ -130,6 +130,23 @@ for (const base of ['', '/aws_griet']) {
         }
       }
 
+      for (const [route, portraitCount] of [['about', 4], ['team', 10]]) {
+        const html = documents.get(base + '/' + route + '/');
+        assert.ok(html.includes(`href="${base}/styles/${route}.css"`));
+        assert.equal((html.match(/<main\b/g) || []).length, 1);
+        assert.equal((await request(base + '/styles/' + route + '.css')).status, 200);
+
+        const portraits = [...html.matchAll(/<img\b[^>]*src="([^"]+\.jpeg)"/g)];
+        assert.equal(portraits.length, portraitCount);
+        for (const [, portrait] of portraits) {
+          assert.ok(portrait.startsWith(base + '/images/'), portrait);
+          const response = await request(portrait);
+          assert.equal(response.status, 200, portrait);
+          assert.match(response.headers.get('content-type'), /^image\/jpeg/);
+          await response.arrayBuffer();
+        }
+      }
+
       for (const path of [
         '/styles/tokens.css',
         '/styles/base.css',
@@ -137,6 +154,7 @@ for (const base of ['', '/aws_griet']) {
         '/fonts/open-sans-latin-wght-normal.woff2',
         '/effects/hero-shader.js',
         '/images/griet-campus.jpg',
+        '/images/aws-watermark.svg.png',
       ]) {
         const response = await request(base + path);
         assert.equal(response.status, 200, path);

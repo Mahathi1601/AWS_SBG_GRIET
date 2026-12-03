@@ -109,7 +109,9 @@ export function Document({ site, urls, current, path, page, children }) {
         <link rel="stylesheet" href={urls.href('/styles/tokens.css')} />
         <link rel="stylesheet" href={urls.href('/styles/base.css')} />
         <link rel="stylesheet" href={urls.href('/styles/presentation.css')} />
+        {current === 'about' && <link rel="stylesheet" href={urls.href('/styles/about.css')} />}
         {current === 'events' && <link rel="stylesheet" href={urls.href('/styles/events.css')} />}
+        {current === 'team' && <link rel="stylesheet" href={urls.href('/styles/team.css')} />}
         {current === 'home' && (
           <script src={urls.href('/effects/hero-shader.js')} defer />
         )}
