@@ -73,15 +73,32 @@ for (const base of ['', '/aws_griet']) {
       });
       t.after(() => child.kill());
 
-      const [output] = await Promise.race([
-        once(child.stdout, 'data'),
-        once(child, 'exit').then(([code]) => {
-          throw new Error(`Server exited with status ${code}`);
-        }),
-      ]);
+      
+const output = await new Promise((resolve, reject) => {
+  let stdout = '';
 
-      const port = String(output).match(/localhost:(\d+)/)?.[1];
-      assert.ok(port, String(output));
+  child.stdout.setEncoding('utf8');
+
+  child.stdout.on('data', (chunk) => {
+    stdout += chunk;
+
+    if (/localhost:\d+/.test(stdout)) {
+      resolve(stdout);
+    }
+  });
+
+  child.once('error', reject);
+
+  child.once('exit', (code) => {
+    reject(
+      new Error(`Server exited with status ${code}. Output: ${stdout}`)
+    );
+  });
+});
+
+const port = String(output).match(/localhost:(\d+)/)?.[1];
+assert.ok(port, String(output));
+
 
       const request = (path, options) =>
         fetch(`http://127.0.0.1:${port}${path}`, options);
