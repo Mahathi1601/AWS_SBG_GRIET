@@ -467,46 +467,24 @@ img {
   padding-block: var(--space-3);
 }
 
-.deadline {
-  display: block;
-  margin-block: var(--space-2);
-  font-size: var(--meta-size);
-}
-
 .resource-row h3 {
   margin-block: var(--space-2);
 }
 
-.roster + .roster,
 .album + .album,
 .contact-grid section + section {
   margin-top: var(--space-7);
 }
 
-.people-grid,
 .gallery-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
+  margin-block: var(--space-5);
 }
 
-.person {
-  border-top: 1px solid var(--line);
-  padding-top: var(--space-4);
-}
-
-.person .media,
 .intro-grid .media {
   margin-top: var(--space-4);
-}
-
-.person img {
-  aspect-ratio: 4/5;
-  object-fit: cover;
-}
-
-.gallery-grid {
-  margin-block: var(--space-5);
 }
 
 .media img {
@@ -563,7 +541,6 @@ img {
     min-width: 3rem;
   }
 
-  .people-grid,
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -633,7 +610,6 @@ img {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   }
 
-  .people-grid,
   .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

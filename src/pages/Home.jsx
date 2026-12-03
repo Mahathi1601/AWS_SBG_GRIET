@@ -1,5 +1,5 @@
 import { ActionLink, EmptyState, MediaFigure } from '../components/ui/primitives.jsx';
-import { EventRow } from '../components/content/entries.jsx';
+import { EventPreview } from '../components/content/entries.jsx';
 
 export default function Home({ site, page, data, urls }) {
   return (
@@ -49,7 +49,7 @@ export default function Home({ site, page, data, urls }) {
             <div>
               <h3>Upcoming events</h3>
               {data.featured ? (
-                <EventRow event={data.featured} urls={urls} preview />
+                <EventPreview event={data.featured} urls={urls} />
               ) : (
                 <EmptyState href={urls.href('/events/')} label="Visit Events">
                   No upcoming events have been announced.

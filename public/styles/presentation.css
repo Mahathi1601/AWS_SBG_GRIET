@@ -265,25 +265,6 @@
   margin-bottom: var(--space-3);
 }
 
-.demo-leader {
-  display: grid;
-  align-items: center;
-  gap: var(--space-5);
-  padding: var(--space-5);
-}
-
-.demo-leader .photo-frame {
-  max-width: 15rem;
-}
-
-.demo-leader .photo-frame img {
-  aspect-ratio: 1;
-}
-
-.demo-leader-compact {
-  max-width: 46rem;
-}
-
 .demo-gallery {
   max-width: 57rem;
 }
@@ -305,10 +286,6 @@
   .overview-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-5);
-  }
-
-  .demo-leader {
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
   }
 }
 

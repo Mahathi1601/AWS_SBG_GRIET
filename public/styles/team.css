@@ -13,6 +13,7 @@
   --aws-pad: clamp(18px, 5vw, 64px);
 
   position: relative;
+  isolation: isolate;
   display: block;
   width: 100%;
   min-height: 100vh;
@@ -58,16 +59,13 @@
   html:has(body[data-page="team"]) { scroll-behavior: smooth; }
 }
 #aws-team-page { scroll-margin-top: var(--aws-nav-h); }
-#aws-team-page .aws-group { scroll-margin-top: calc(var(--aws-nav-h) + 96px); }
+#aws-team-page .aws-group { scroll-margin-top: calc(var(--aws-nav-h) + 24px); }
 
-/* filter bar: stays under the navbar while you scroll (CSS only) */
 #aws-team-page .aws-pills {
-  position: sticky; top: var(--aws-nav-h); z-index: 50;
   display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
-  margin: 0 calc(var(--aws-pad) * -1) 40px; padding: 12px var(--aws-pad);
-  background: rgba(7, 9, 13, .7);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  margin: 0 0 40px; padding: 4px 0;
 }
+
 #aws-team-page .aws-pill {
   display: inline-flex; align-items: center; justify-content: center;
   text-decoration: none !important;
@@ -156,7 +154,7 @@
   #aws-team-page .aws-ph-fallback { font-size: 36px; }
   #aws-team-page .aws-card h3 { font-size: 18px; }
   #aws-team-page .aws-gh i { flex: 1; }
-  #aws-team-page .aws-pills { gap: 10px; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-bottom: 28px; }
+  #aws-team-page .aws-pills { gap: 10px; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
   #aws-team-page .aws-pills::-webkit-scrollbar { display: none; }
   #aws-team-page .aws-pill { flex-shrink: 0; }
   #aws-team-page .aws-pill { padding: 12px 18px; font-size: 14px; }
@@ -174,25 +172,6 @@
   border-color: #ff9900 !important;
   color: #1a0f00 !important;
   box-shadow: 0 6px 22px rgba(255, 153, 0, .25) !important;
-  outline: none;
-}
-
-/* While another button is clicked, "All Members" goes back to normal */
-/* Filter buttons: normal position, no floating, no dark background */
-#aws-team-page .aws-pills {
-  position: static !important;
-  top: auto !important;
-  z-index: auto !important;
-  background: transparent !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  margin: 0 0 40px !important;
-  padding: 4px 0 !important;
-}
-
-/* No floating bar anymore, so sections need less space above them when you click a button */
-#aws-team-page .aws-group {
-  scroll-margin-top: calc(var(--aws-nav-h) + 24px) !important;
 }
 
 /* AWS CLOUD WATERMARK */
@@ -205,7 +184,7 @@
   height: 350px;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  z-index: 0;
+  z-index: -2;
   opacity: 0.07;
 
   background:
@@ -227,7 +206,7 @@
   height: 130px;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  z-index: 1;
+  z-index: -1;
 
   background-image: url("../images/aws-watermark.svg.png");
   background-repeat: no-repeat;
@@ -246,23 +225,6 @@
     height: 90px;
   }
 }
-#aws-team-page {
-  position: relative;
-  isolation: isolate;
-}
-
-/* Cloud watermark */
-#aws-team-page::before {
-  z-index: -2;
-  pointer-events: none;
-}
-
-/* AWS logo watermark */
-#aws-team-page::after {
-  z-index: -1;
-  pointer-events: none;
-}
-
 /* All actual page content */
 #aws-team-page > * {
   position: relative;

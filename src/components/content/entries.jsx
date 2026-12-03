@@ -4,13 +4,13 @@ import { ActionLink, MediaFigure, Prose } from '../ui/primitives.jsx';
 const time = (value) =>
   ist(value, { hour: 'numeric', minute: '2-digit', hour12: true });
 
-export function EventRow({ event, urls, preview = false }) {
+export function EventPreview({ event, urls }) {
   const id = 'event-' + event.id;
   const date = fullDate(event.startAt);
   const endDate = fullDate(event.endAt);
 
   return (
-    <article className="event-row" id={preview ? undefined : id}>
+    <article className="event-row">
       <div className="date-rail" aria-hidden="true">
         <b>{ist(event.startAt, { day: '2-digit' })}</b>
         <span>{ist(event.startAt, { month: 'short' })}</span>
@@ -34,36 +34,9 @@ export function EventRow({ event, urls, preview = false }) {
           {event.mode}
         </p>
         {event.status && <p className="status">{event.status}</p>}
-        {preview ? (
-          <ActionLink href={urls.href('/events/#' + id)}>
-            View event details
-          </ActionLink>
-        ) : (
-          <>
-            <Prose body={event.body} />
-            {event.canRegister && (
-              <p>
-                <ActionLink primary href={event.registrationUrl}>
-                  Register for {event.title}
-                </ActionLink>
-                <span className="deadline">
-                  Closes{' '}
-                  <time dateTime={event.closesAt}>
-                    {fullDate(event.closesAt)}, {time(event.closesAt)} IST
-                  </time>
-                </span>
-              </p>
-            )}
-            {event.recapUrl && (
-              <ActionLink href={event.recapUrl}>Read the recap</ActionLink>
-            )}
-            {event.album && (
-              <ActionLink href={urls.href('/gallery/#album-' + event.album.id)}>
-                View photos
-              </ActionLink>
-            )}
-          </>
-        )}
+        <ActionLink href={urls.href('/events/#' + id)}>
+          View event details
+        </ActionLink>
       </div>
     </article>
   );
@@ -85,17 +58,6 @@ export function ResourceRow({ item }) {
       )}
       {item.accessNote && <p className="meta">{item.accessNote}</p>}
       <Prose body={item.body} />
-    </article>
-  );
-}
-
-export function PersonEntry({ person, urls }) {
-  return (
-    <article className="person">
-      <h3>{person.displayName}</h3>
-      <p className="role">{person.role}</p>
-      <MediaFigure image={person.portrait} urls={urls} />
-      {person.remit && <p>{person.remit}</p>}
     </article>
   );
 }
