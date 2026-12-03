@@ -75,6 +75,10 @@ export function createApp({
   router.get('/effects/hero-shader.js', (_req, res) =>
     res.sendFile(resolve('dist/hero-shader.js'))
   );
+  router.get('/server.css', (_req, res) =>
+  res.sendFile(resolve('dist/server.css'))
+);
+console.log('Public folder:', publicRoot);
   router.use(
     express.static(publicRoot, {
       index: false,
