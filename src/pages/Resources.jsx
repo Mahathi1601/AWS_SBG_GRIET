@@ -1,11 +1,10 @@
 import { ResourceRow } from '../components/content/entries.jsx';
 import {
-  ActionLink,
   EmptyState,
   PageIntro,
 } from '../components/ui/primitives.jsx';
 
-export default function Resources({ page, site, data, urls }) {
+export default function Resources({ page, site, data }) {
   const groups = data.resources.filter(([, items]) => items.length);
 
   return (
@@ -27,11 +26,11 @@ export default function Resources({ page, site, data, urls }) {
 
         {!groups.length && (
           <EmptyState
-            href={site.resourceFallbackUrl || urls.href('/contact/')}
+            href={site.resourceFallbackUrl || site.institutionUrl}
             label={
               site.resourceFallbackUrl
                 ? 'Read the AWS cloud fundamentals guide'
-                : 'Contact'
+                : 'Visit the GRIET website'
             }
           >
             Learning resources will appear here after review.
@@ -57,11 +56,6 @@ export default function Resources({ page, site, data, urls }) {
           </section>
         ))}
 
-        <p className="section-gap">
-          <ActionLink href={urls.href('/contact/')}>
-            Suggest a correction
-          </ActionLink>
-        </p>
       </div>
     </>
   );

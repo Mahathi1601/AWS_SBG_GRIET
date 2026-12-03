@@ -4,7 +4,7 @@
 
 Use an event’s `registrationUrl` and `closesAt` fields for its **Register Now** link. To add an approved event photo, set the event’s optional `cover` fields `src`, `alt`, `width`, and `height`. Store cover files under `public/images/` and write their paths as `/images/filename.jpg` in the event record.
 
-Each published event, resource, person and album goes in its corresponding directory under `src/content`. Use one Markdown file per record with YAML front matter. For collection records, set the kebab-case filename to match the `id` and quote date and timestamp values. The content validator accepts only HTTPS destinations in URL fields. The root settings file defines the institutional identity, approved contact channel, active term and optional Home image.
+Each published event, resource, person and album goes in its corresponding directory under `src/content`. Use one Markdown file per record with YAML front matter. For collection records, set the kebab-case filename to match the `id` and quote date and timestamp values. The content validator accepts only HTTPS destinations in URL fields. The root settings file defines the institutional identity, approved contact channel, active term and optional social preview image.
 
 | Directory | Fields most editors will change |
 |---|---|
@@ -21,8 +21,8 @@ Use a club-owned Node.js 24 service with `npm ci && npm run build` as the build 
 
 - Set `NODE_ENV=production` and set `SITE_ORIGIN` to the public HTTPS origin once the site is approved for indexing. Preview deployments can use a separate Node environment value or leave `SITE_ORIGIN` unset to stay out of search.
 - The host provides `PORT`. Configure the health probe at `/healthz`. Leave `BASE_PATH` empty on a dedicated domain. If deploying below a path, set it to a value such as `/aws_griet` and make sure the proxy forwards that prefix.
-- Check all seven URLs, HTTPS headers, sitemap, 404 responses, mobile navigation and the approved contact destination after deployment. Roll back by redeploying the last verified release commit and checking the health probe again.
+- Check all six URLs, HTTPS headers, sitemap, 404 responses, mobile navigation and the shared contact footer after deployment. Roll back by redeploying the last verified release commit and checking the health probe again.
 
 ## Content needed before launch
 
-Confirm the institutional contact or published enquiry URL, approved affiliation wording and hosting ownership. The site currently points general enquiries to GRIET’s website. Add club event details, the current roster and approved photographs as they become available. Each page already has a public-facing empty state.
+Confirm the institutional contact or published enquiry URL, approved affiliation wording and hosting ownership. The shared footer links to the GRIET website and shows Instagram, Meetup and LinkedIn icons pending approved URLs. Add club event details, the current roster and approved photographs as they become available. Each page already has a public-facing empty state.

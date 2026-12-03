@@ -1,108 +1,81 @@
-import { ActionLink, EmptyState, MediaFigure } from '../components/ui/primitives.jsx';
-import { EventPreview } from '../components/content/entries.jsx';
+const principles = [
+  ['book', 'Learn', 'Workshops'],
+  ['terminal', 'Build', 'Cloud projects'],
+  ['people', 'Connect', 'Community'],
+];
 
-export default function Home({ site, page, data, urls }) {
+const iconPaths = {
+  book: 'M12 6c-3-2-6-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Zm0 0v15',
+  terminal: 'M7 8l4 4-4 4m7 0h4M5 3h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z',
+  people: 'M8 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 0a3 3 0 1 0 0-6M1 21v-1a7 7 0 0 1 14 0v1m4 0v-1a6 6 0 0 0-3-5',
+};
+
+function HomeIcon({ name }) {
   return (
-    <>
-      <section className="hero" data-enter="" aria-labelledby="hero-title">
-        <div className="container wrap hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">GRIET · Hyderabad</p>
-            <h1 id="hero-title">{site.displayName}</h1>
-            <p className="hero-lead">{page.intro}</p>
-            <div className="actions">
-              <ActionLink href={urls.href('/events/')} primary>
-                View events <span aria-hidden="true">↗</span>
-              </ActionLink>
-              <ActionLink href={urls.href('/resources/')}>
-                Explore resources
-              </ActionLink>
-            </div>
-          </div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d={iconPaths[name]} />
+    </svg>
+  );
+}
 
-          {site.hero ? (
-            <MediaFigure
-              image={site.hero}
-              urls={urls}
-              hero
-              sizes="(min-width: 72rem) 40vw, 100vw"
-            />
-          ) : (
-            <div className="cloud-visual" data-visual="" aria-hidden="true">
-              <div className="shader-layer" data-hero-shader="" />
-              <div className="cloud-grid" />
-              <div className="cloud-path">
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
-            </div>
-          )}
+function HomeDestinationCard({ href, image, title, description, action }) {
+  return (
+    <a className="home-card" href={href} aria-label={action}>
+      <img src={image.src} width={image.width} height={image.height} alt="" loading="lazy" />
+      <div className="home-card-copy">
+        <h3>{title}</h3>
+        <p>{description}</p>
+        <span>{action} <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  );
+}
+
+export default function Home({ page, urls }) {
+  return (
+    <div className="home-page">
+      <section className="home-hero" aria-labelledby="hero-title">
+        <div className="home-backdrop" aria-hidden="true">
+          <span className="home-outline">AWS</span>
+          <span className="home-dots" />
+          <svg className="home-cloud" viewBox="0 0 140 84" fill="none" stroke="currentColor" strokeWidth="2" focusable="false">
+            <path d="M139 77H29a24 24 0 1 1 11-45A32 32 0 0 1 101 23a27 27 0 0 1 38 22" />
+          </svg>
         </div>
-      </section>
-
-      <section className="section overview">
-        <div className="container wrap">
-          <h2>Events and learning</h2>
-          <div className="overview-grid">
-            <div>
-              <h3>Upcoming events</h3>
-              {data.featured ? (
-                <EventPreview event={data.featured} urls={urls} />
-              ) : (
-                <EmptyState href={urls.href('/events/')} label="Visit Events">
-                  No upcoming events have been announced.
-                </EmptyState>
-              )}
-            </div>
-
-            {data.starting.length > 0 && (
-              <div>
-                <h3>Start learning</h3>
-                <ol className="learning-list">
-                  {data.starting.map((item) => (
-                    <li key={item.id}>
-                      <a href={urls.href('/resources/#resource-' + item.id)}>
-                        {item.title}
-                      </a>
-                      <p>{item.outcome}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="section home-about" data-moment="word-highlight">
-        <div className="container wrap intro-grid">
+        <div className="home-container home-hero-content">
           <div>
-            <h2>About the group</h2>
-            <p className="mo-wh__text">
-              The group brings GRIET students together to{' '}
-              <strong>build on AWS</strong> and share what they learn with
-              classmates.
-            </p>
-            <div className="actions">
-              <ActionLink href={urls.href('/about/')} primary>
-                Explore the club
-              </ActionLink>
-              <ActionLink href={urls.href('/team/')}>Meet the team</ActionLink>
-            </div>
+            <h1 id="hero-title">Build with<br /><span>AWS</span> at<br />GRIET.</h1>
+            <p>{page.intro}</p>
+            <a className="home-cta" href="#about-the-club">Explore the club</a>
           </div>
-          <div className="photo-frame">
-            <img
-              src={urls.href('/images/griet-campus.jpg')}
-              alt="GRIET campus entrance"
-              width="1522"
-              height="1033"
-              loading="lazy"
-            />
-          </div>
+          <ul className="home-principles">
+            {principles.map(([icon, title, description]) => (
+              <li key={title}>
+                <HomeIcon name={icon} />
+                <div><strong>{title}</strong><p>{description}</p></div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-    </>
+
+      <section id="about-the-club" className="home-introduction home-container" aria-labelledby="home-about-title">
+        <div className="home-section-title">
+          <HomeIcon name="people" />
+          <h2 id="home-about-title">About the club</h2>
+        </div>
+        <p className="home-about-copy">At GRIET, students explore cloud computing together through workshops, technical talks and hands-on projects.</p>
+        <a className="home-team-link" href={urls.href('/team/')}>Meet the team <span aria-hidden="true">→</span></a>
+        <div className="home-destinations">
+          <HomeDestinationCard href={urls.href('/events/')}
+            image={{ src: urls.href('/images/events-bootcamp.jpg'), width: 296, height: 160 }}
+            title="Events & workshops" description="Find a talk or hands-on lab." action="Explore events" />
+          <HomeDestinationCard href={urls.href('/resources/')}
+            image={{ src: urls.href('/images/home-learning-resources.svg'), width: 320, height: 300 }}
+            title="Learning resources" description="Explore AWS guides and courses." action="Browse resources" />
+        </div>
+      </section>
+    </div>
   );
 }

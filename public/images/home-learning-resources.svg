@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" stroke="#ff9900" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+  <path fill="#121a2a" d="M0 0h320v300H0z"/>
+  <path fill="url(#grid)" d="M0 0h320v300H0z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M113 72a17 17 0 0 1 14-24 26 26 0 0 1 49-8 17 17 0 0 1 18 14 17 17 0 0 1-3 34h-60a18 18 0 0 1-18-16Z" stroke="#ff9900" stroke-width="3"/>
+    <rect x="40" y="115" width="127" height="121" rx="6" stroke="#f2e2c5" opacity=".62"/>
+    <rect x="51" y="105" width="127" height="121" rx="6" stroke="#ff9900"/>
+    <rect x="62" y="95" width="127" height="120" rx="6" fill="#101625" stroke="#ff9900" stroke-width="2"/>
+    <path d="M63 116h125M79 137h68m-68 14h55m-55 15h40m-40 14h25" stroke="#f2e2c5" stroke-width="2"/>
+    <path d="M133 185q37-14 66 12 30-26 67-12l-9 70q-33-13-58 4-25-17-58-4Z" fill="#0b101d" stroke="#ff9900" stroke-width="3"/>
+    <path d="M199 197v62m-53-60q22-4 40 8m-38 4q19-4 36 7m-34 5q17-4 34 6m68-30q-22-4-40 8m38 4q-19-4-36 7m34 5q-17-4-34 6" stroke="#f2e2c5" stroke-width="2"/>
+  </g>
+</svg>

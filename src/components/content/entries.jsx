@@ -1,46 +1,5 @@
-import { fullDate, ist } from '../../lib/catalog.js';
+import { fullDate } from '../../lib/catalog.js';
 import { ActionLink, MediaFigure, Prose } from '../ui/primitives.jsx';
-
-const time = (value) =>
-  ist(value, { hour: 'numeric', minute: '2-digit', hour12: true });
-
-export function EventPreview({ event, urls }) {
-  const id = 'event-' + event.id;
-  const date = fullDate(event.startAt);
-  const endDate = fullDate(event.endAt);
-
-  return (
-    <article className="event-row">
-      <div className="date-rail" aria-hidden="true">
-        <b>{ist(event.startAt, { day: '2-digit' })}</b>
-        <span>{ist(event.startAt, { month: 'short' })}</span>
-      </div>
-      <div className="event-copy">
-        <h3>{event.title}</h3>
-        <p>{event.summary}</p>
-        <p className="meta">
-          {!event.scheduled && 'Originally scheduled · '}
-          <time dateTime={event.startAt}>
-            {date}, {time(event.startAt)}
-          </time>
-          {' to '}
-          <time dateTime={event.endAt}>
-            {date !== endDate && endDate + ', '}
-            {time(event.endAt)}
-          </time>
-          {' IST · '}
-          {event.venueLabel}
-          {' · '}
-          {event.mode}
-        </p>
-        {event.status && <p className="status">{event.status}</p>}
-        <ActionLink href={urls.href('/events/#' + id)}>
-          View event details
-        </ActionLink>
-      </div>
-    </article>
-  );
-}
 
 export function ResourceRow({ item }) {
   return (

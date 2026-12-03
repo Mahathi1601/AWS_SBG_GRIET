@@ -12,6 +12,7 @@ export function DemoGallery({ urls }) {
           loading="lazy"
         />
       </div>
+      <p className="meta">Sample photograph from <a href="https://unsplash.com/">Unsplash</a>.</p>
     </section>
   );
 }

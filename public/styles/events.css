@@ -15,8 +15,7 @@ body[data-page="events"] {
   flex-direction: column;
 }
 
-[data-page="events"] .site-header,
-[data-page="events"] .site-footer {
+[data-page="events"] .site-header {
   background: var(--events-card);
 }
 
@@ -34,23 +33,6 @@ body[data-page="events"] {
 [data-page="events"] .nav-links [aria-current] {
   text-decoration-thickness: .2rem;
   text-underline-offset: .45rem;
-}
-
-[data-page="events"] .site-footer {
-  padding-block: 1.5rem 3.4375rem;
-  border-color: var(--events-border);
-}
-
-[data-page="events"] .footer-grid {
-  width: min(93%, 80rem);
-  grid-template-columns: 1fr;
-  align-items: start;
-  gap: .75rem 1.5rem;
-}
-
-[data-page="events"] .footer-brand {
-  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
-  letter-spacing: -.035em;
 }
 
 .events-page {
@@ -361,8 +343,6 @@ a.schedule-register:hover { background: #ffb448; }
   [data-page="events"] .nav-links a { padding-inline: 0; font-size: 1rem; }
   [data-page="events"] .brand,
   [data-page="events"] .brand-campus { font-size: 1.4rem; }
-  [data-page="events"] .footer-grid { grid-template-columns: minmax(0, 1fr) auto; }
-  [data-page="events"] .footer-links { justify-content: end; gap: 0 1.4rem; }
   .events-intro h1, .events-intro p { margin-inline-start: 4rem; }
   .events-controls { margin-inline-start: 3.25rem; gap: clamp(.875rem, calc(16vw - 9.5rem), 1.5rem); }
   .events-controls::after { content: ""; order: 1; height: 1.875rem; width: 1px; background: var(--events-border); }
@@ -381,7 +361,6 @@ a.schedule-register:hover { background: #ffb448; }
 }
 @media (max-width: 42rem) {
   body[data-page="events"] { --events-track: calc(100% - 2.5rem); }
-  [data-page="events"] .footer-grid { width: var(--events-track); }
   .schedule-grid { grid-template-columns: minmax(0, 1fr); }
   .schedule-heading { margin-inline: 0; }
   .events-search { flex-basis: 100%; }

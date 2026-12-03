@@ -1,7 +1,7 @@
 import express from 'express';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { routes } from '../config/routes.js';
 import { catalog } from '../lib/catalog.js';
@@ -12,7 +12,6 @@ import Events from '../pages/Events.jsx';
 import Resources from '../pages/Resources.jsx';
 import Team from '../pages/Team.jsx';
 import Gallery from '../pages/Gallery.jsx';
-import Contact from '../pages/Contact.jsx';
 import NotFound from '../pages/NotFound.jsx';
 import { registerDiscovery, robotsResponse } from './discovery.js';
 
@@ -23,15 +22,11 @@ const pages = {
   resources: Resources,
   team: Team,
   gallery: Gallery,
-  contact: Contact,
 };
 
 const fontDir = dirname(
   fileURLToPath(import.meta.resolve('@fontsource-variable/open-sans'))
 );
-
-// Hash of the fixed stylesheet injected by the installed Paper Shaders runtime.
-const shaderStyle = 'sha256-bcX2M6hOeEgeI9Ttj3KtXWZuoRsKenyQAlXswSnLakA=';
 
 export function createApp({
   content,
@@ -72,9 +67,6 @@ export function createApp({
   router.get('/fonts/open-sans-license.txt', (_req, res) =>
     res.sendFile(join(fontDir, 'LICENSE'))
   );
-  router.get('/effects/hero-shader.js', (_req, res) =>
-    res.sendFile(resolve('dist/hero-shader.js'))
-  );
   router.use(
     express.static(publicRoot, {
       index: false,
@@ -84,21 +76,14 @@ export function createApp({
   );
 
   registerDiscovery(router, urls);
+  router.get(['/contact', '/contact/'], (_req, res) =>
+    res.redirect(308, urls.href('/#contact'))
+  );
 
   function render(res, { route, page, Component, status, eventQuery }) {
     if (route?.key === 'events') {
       const policy = res.get('Content-Security-Policy');
       res.set('Content-Security-Policy', policy.replace("form-action 'none'", "form-action 'self'"));
-    }
-    if (route?.key === 'home') {
-      const policy = res.get('Content-Security-Policy');
-      res.set(
-        'Content-Security-Policy',
-        policy.replace(
-          "script-src 'none'",
-          `script-src 'self'; style-src 'self' '${shaderStyle}'; img-src 'self' data:`
-        )
-      );
     }
 
     const data = catalog(content, clock());

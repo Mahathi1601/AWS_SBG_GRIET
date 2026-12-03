@@ -7,14 +7,13 @@
     "node": "24.x"
   },
   "scripts": {
-    "build": "esbuild src/server/start.js --bundle --platform=node --format=esm --packages=external --jsx=automatic --outfile=dist/server.mjs && esbuild src/client/hero-shader.jsx --bundle --minify --jsx=automatic --outfile=dist/hero-shader.js",
+    "build": "esbuild src/server/start.js --bundle --platform=node --format=esm --packages=external --jsx=automatic --outfile=dist/server.mjs",
     "start": "node dist/server.mjs",
     "check:content": "node scripts/check-content.js",
     "test": "npm run build && node --test"
   },
   "dependencies": {
     "@fontsource-variable/open-sans": "^5.3.0",
-    "@paper-design/shaders-react": "^0.0.82",
     "express": "^5.1.0",
     "gray-matter": "^4.0.3",
     "markdown-it": "^14.1.0",

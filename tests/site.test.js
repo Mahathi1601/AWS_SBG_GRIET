@@ -95,7 +95,7 @@ for (const base of ['', '/aws_griet']) {
           response.headers
             .get('content-security-policy')
             .includes(
-              route.key === 'home' ? "script-src 'self'" : "script-src 'none'"
+              "script-src 'none'"
             )
         );
 
@@ -107,6 +107,11 @@ for (const base of ['', '/aws_griet']) {
           html.includes(`href="${base}${route.path}" aria-current="page"`)
         );
         assert.ok(html.includes('href="#main-content"'));
+        assert.equal((html.match(/id="contact"/g) || []).length, 1);
+        assert.deepEqual(
+          [...html.matchAll(/role="img" aria-label="(Instagram|Meetup|LinkedIn)"/g)].map((match) => match[1]),
+          ['Instagram', 'Meetup', 'LinkedIn']
+        );
 
         for (const link of html.matchAll(/href="([^"]+)"/g)) {
           if (link[1].startsWith('/')) {
@@ -152,7 +157,9 @@ for (const base of ['', '/aws_griet']) {
         '/styles/base.css',
         '/styles/presentation.css',
         '/fonts/open-sans-latin-wght-normal.woff2',
-        '/effects/hero-shader.js',
+        '/styles/home.css?v=club-home',
+        '/images/home-learning-resources.svg',
+        '/images/events-bootcamp.jpg',
         '/images/griet-campus.jpg',
         '/images/aws-watermark.svg.png',
       ]) {
@@ -161,7 +168,17 @@ for (const base of ['', '/aws_griet']) {
         await response.arrayBuffer();
       }
 
-      assert.equal((await request(base + '/missing/')).status, 404);
+      const missing = await request(base + '/missing/');
+      assert.equal(missing.status, 404);
+      assert.match(await missing.text(), /<footer id="contact"/);
+      for (const path of ['/contact', '/contact/']) {
+        const legacy = await request(base + path, { redirect: 'manual' });
+        assert.equal(legacy.status, 308);
+        assert.equal(legacy.headers.get('location'), base + '/#contact');
+      }
+      const homeHtml = documents.get(base + '/');
+      assert.match(homeHtml, /class="home-destinations"/);
+      assert.doesNotMatch(homeHtml, /griet-campus\.jpg|<script\b/);
       assert.equal(
         (await request(base + '/src/content/site/main.md')).status,
         404
@@ -169,7 +186,9 @@ for (const base of ['', '/aws_griet']) {
       assert.equal((await request('/healthz')).status, 200);
 
       const sitemap = await request(base + '/sitemap.xml');
-      assert.equal((await sitemap.text()).match(/<loc>/g).length, 7);
+      const sitemapXml = await sitemap.text();
+      assert.equal((sitemapXml.match(/<loc>/g) || []).length, 6);
+      assert.doesNotMatch(sitemapXml, /\/contact\//);
 
       const events = await request(base + '/events/?q=bedrock&topic=genai');
       const eventsHtml = await events.text();
