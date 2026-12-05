@@ -1,0 +1,1032 @@
+/* ==========================================================================
+   AWS Cloud Club GRIET - Resources Page
+   Matched to About Us Dark Midnight Navy (#061126) & AWS Orange (#FF9900)
+   with Royal Blue (#2563EB) & Light Blue (#EAF3FF) accents
+   ========================================================================== */
+
+body[data-page="resources"] {
+  background-color: #061126;
+}
+
+.res-page-root {
+  --res-orange: #FF9900;
+  --res-orange-hover: #FFB13B;
+  --res-navy-bg: #061126;
+  --res-navy-deep: #142D4E;
+  --res-card-bg: #111D32;
+  --res-card-alt: #14233A;
+  --res-royal: #2563EB;
+  --res-blue-soft: #60A5FA;
+  --res-light-blue: #EAF3FF;
+  --res-white: #FFFFFF;
+  --res-muted: #D0D7E2;
+  --res-border: #2B3D5B;
+  --res-radius: 18px;
+  --res-radius-sm: 12px;
+
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 45px 50px 72px;
+  color: var(--res-white);
+  background-color: var(--res-navy-bg);
+  --focus: var(--res-orange);
+  overflow: hidden;
+}
+
+.res-page-root *,
+.res-page-root *::before,
+.res-page-root *::after {
+  box-sizing: border-box;
+}
+
+.res-page-root h1,
+.res-page-root h2,
+.res-page-root h3,
+.res-page-root h4,
+.res-page-root p {
+  margin-top: 0;
+}
+
+.res-page-root p {
+  max-width: none;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons (Pill style matching About Us)
+   -------------------------------------------------------------------------- */
+.res-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 45px;
+  padding: 13px 24px;
+  border-radius: 30px;
+  border: 1.5px solid var(--res-orange);
+  font-size: 0.96rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.res-btn-lg {
+  min-height: 50px;
+  padding: 14px 28px;
+  font-size: 1rem;
+}
+
+.res-btn-primary {
+  background-color: var(--res-orange);
+  color: #101827;
+  box-shadow: 0 8px 24px rgb(255 153 0 / 22%);
+}
+
+.res-btn-primary:hover {
+  background-color: transparent;
+  color: var(--res-orange);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgb(255 153 0 / 20%);
+  text-decoration: none;
+}
+
+.res-btn-outline {
+  background-color: rgb(37 99 235 / 14%);
+  border-color: rgb(96 165 250 / 45%);
+  color: var(--res-light-blue);
+}
+
+.res-btn-outline:hover {
+  background-color: var(--res-orange);
+  border-color: var(--res-orange);
+  color: #101827;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(255 153 0 / 24%);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero Section (Matched to About Us Hero)
+   -------------------------------------------------------------------------- */
+.res-hero {
+  padding: 20px 10px 44px;
+}
+
+.res-hero-grid {
+  display: block;
+}
+
+.res-hero-copy {
+  max-width: 720px;
+}
+
+.res-hero-line {
+  display: block;
+  width: 58px;
+  height: 7px;
+  background: var(--res-orange);
+  margin-bottom: 16px;
+}
+
+.res-hero h1 {
+  font-size: clamp(40px, 4.8vw, 62px);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 16px;
+  color: var(--res-white);
+  letter-spacing: -0.03em;
+}
+
+.res-hero h1 span {
+  display: block;
+  color: var(--res-orange);
+}
+
+.res-hero-desc {
+  max-width: 58ch;
+  color: var(--res-muted);
+  font-size: 17px;
+  line-height: 1.68;
+  margin-bottom: 0;
+}
+
+.res-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+/* --------------------------------------------------------------------------
+   Section Headings (Matched to About Us)
+   -------------------------------------------------------------------------- */
+.res-section {
+  margin: 56px 0 68px;
+}
+
+.res-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.res-section-heading > span {
+  color: var(--res-orange);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.res-section-heading h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 800;
+  color: var(--res-white);
+  margin: 0;
+}
+
+.res-heading-line {
+  height: 2px;
+  flex: 1;
+  min-width: 40px;
+  background: linear-gradient(90deg, var(--res-orange), rgb(37 99 235 / 45%), transparent);
+}
+
+.res-section-lead {
+  color: var(--res-muted);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 68ch;
+  margin-bottom: 28px;
+}
+
+.res-eyebrow-orange {
+  display: inline-block;
+  color: var(--res-orange);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   2. AWS Skill Builder Highlighted Section
+   -------------------------------------------------------------------------- */
+.res-highlight-banner {
+  padding: clamp(26px, 4vw, 42px);
+  border-radius: var(--res-radius);
+  border: 1.5px solid var(--res-orange);
+  background:
+    radial-gradient(circle at 92% 15%, rgb(255 153 0 / 18%), transparent 45%),
+    linear-gradient(125deg, var(--res-card-bg) 0%, #142D4E 65%, #1A3C6E 100%);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 35%);
+}
+
+.res-badge-orange {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: var(--res-orange);
+  color: #101827;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.res-highlight-main h2 {
+  color: var(--res-white);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.res-highlight-lead {
+  color: var(--res-muted);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 58ch;
+  margin-bottom: 0;
+}
+
+.res-invite-box {
+  margin-top: 20px;
+  padding: 13px 16px;
+  border-radius: var(--res-radius-sm);
+  background-color: rgb(6 17 38 / 72%);
+  border: 1px solid rgb(96 165 250 / 35%);
+}
+
+.res-invite-label {
+  display: block;
+  color: var(--res-orange-hover);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.res-invite-url {
+  color: var(--res-light-blue);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  word-break: break-all;
+  text-decoration: underline;
+  text-decoration-color: var(--res-orange);
+}
+
+.res-invite-url:hover {
+  color: var(--res-orange);
+}
+
+.res-highlight-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+/* Important Note Callout */
+.res-callout-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: var(--res-radius-sm);
+  border: 1px solid rgb(255 153 0 / 45%);
+  border-left: 5px solid var(--res-orange);
+  background: linear-gradient(120deg, rgb(255 153 0 / 12%), transparent 65%), var(--res-card-bg);
+  color: var(--res-light-blue);
+}
+
+.res-callout-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--res-orange);
+  color: #101827;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.res-callout-note p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.res-callout-note strong {
+  color: var(--res-orange-hover);
+}
+
+/* Registration Steps Timeline */
+.res-timeline-block {
+  margin-top: 28px;
+  padding: clamp(22px, 3.5vw, 34px);
+  border-radius: var(--res-radius);
+  background-color: var(--res-card-bg);
+  border: 1px solid var(--res-border);
+}
+
+.res-subsection-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 24px;
+}
+
+.res-subsection-head h3 {
+  color: var(--res-white);
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 800;
+  margin-bottom: 0;
+}
+
+.res-subsection-head p {
+  color: var(--res-muted);
+  font-size: 14.5px;
+  margin-bottom: 0;
+}
+
+.res-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.res-timeline::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 44px;
+  right: 44px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--res-orange) 0%, var(--res-royal) 100%);
+  z-index: 0;
+}
+
+.res-timeline-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 14px;
+  background-color: var(--res-card-alt);
+  border: 1px solid var(--res-border);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.res-timeline-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--res-orange);
+  box-shadow: 0 10px 24px rgb(255 153 0 / 12%);
+}
+
+.res-step-badge {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--res-orange);
+  color: #101827;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  box-shadow: 0 0 0 4px var(--res-card-bg);
+}
+
+.res-timeline-card h4 {
+  color: var(--res-white);
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.res-timeline-card p {
+  color: var(--res-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+/* Video Tutorial Section */
+.res-tutorial-block {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 36px;
+  align-items: center;
+  margin-top: 26px;
+  padding: clamp(22px, 3.5vw, 34px);
+  border-radius: var(--res-radius);
+  background: linear-gradient(135deg, rgb(37 99 235 / 10%), transparent 55%), var(--res-card-bg);
+  border: 1px solid var(--res-border);
+}
+
+.res-tutorial-info h3 {
+  color: var(--res-white);
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.res-tutorial-info p {
+  color: var(--res-muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.res-tutorial-checklist {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.res-tutorial-checklist li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--res-light-blue);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.res-tutorial-checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--res-orange);
+}
+
+.res-tutorial-stage {
+  width: 100%;
+}
+
+.res-tutorial-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--res-radius-sm);
+  border: 1.5px solid rgb(255 153 0 / 55%);
+  background-color: var(--res-navy-bg);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 35%);
+  object-fit: cover;
+  display: block;
+}
+
+.res-tutorial-placeholder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  aspect-ratio: 16 / 9;
+  padding: 40px 24px 24px;
+  border-radius: var(--res-radius-sm);
+  background:
+    radial-gradient(circle at 50% 48%, rgb(37 99 235 / 24%), transparent 62%),
+    linear-gradient(145deg, #09162E, #142D4E);
+  border: 2px dashed rgb(255 153 0 / 55%);
+  color: var(--res-white);
+  overflow: hidden;
+}
+
+.res-video-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background-color: rgb(6 17 38 / 70%);
+  border-bottom: 1px solid rgb(234 243 255 / 12%);
+}
+
+.res-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgb(234 243 255 / 40%);
+}
+
+.res-dot-orange {
+  background-color: var(--res-orange);
+}
+
+.res-video-filename {
+  margin-left: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--res-light-blue);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.res-play-emblem {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--res-orange);
+  color: #101827;
+  box-shadow: 0 0 0 10px rgb(255 153 0 / 18%);
+  margin-bottom: 14px;
+}
+
+.res-play-emblem svg {
+  width: 28px;
+  height: 28px;
+}
+
+.res-placeholder-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--res-white);
+  margin-bottom: 6px;
+}
+
+.res-placeholder-sub {
+  max-width: 38ch;
+  font-size: 13px;
+  color: var(--res-muted);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.res-placeholder-sub code {
+  color: var(--res-orange-hover);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   3. Benefits Grid (3 cols desktop, 2 tablet, 1 mobile)
+   -------------------------------------------------------------------------- */
+.res-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.res-benefit-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  border-radius: var(--res-radius);
+  background:
+    linear-gradient(145deg, rgb(255 153 0 / 8%), transparent 55%),
+    var(--res-card-bg);
+  border: 1px solid var(--res-border);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.res-benefit-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--res-royal);
+  box-shadow: 0 12px 28px rgb(37 99 235 / 16%);
+}
+
+.res-benefit-visual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.res-icon-frame {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 14px;
+  background-color: var(--res-navy-deep);
+  border: 1px solid rgb(96 165 250 / 35%);
+}
+
+.res-icon-frame svg {
+  width: 30px;
+  height: 30px;
+}
+
+.res-benefit-tag {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background-color: rgb(255 153 0 / 14%);
+  color: var(--res-orange-hover);
+  border: 1px solid rgb(255 153 0 / 38%);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.res-benefit-card h3 {
+  color: var(--res-white);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.res-benefit-card p {
+  color: var(--res-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4 & 5. Five-Card Balanced Grid (Platforms & Roadmaps)
+   -------------------------------------------------------------------------- */
+.res-five-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.res-five-grid > :nth-child(1),
+.res-five-grid > :nth-child(2),
+.res-five-grid > :nth-child(3) {
+  grid-column: span 2;
+}
+
+.res-five-grid > :nth-child(4),
+.res-five-grid > :nth-child(5) {
+  grid-column: span 3;
+}
+
+.res-platform-card,
+.res-roadmap-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  border-radius: var(--res-radius);
+  border: 1px solid var(--res-border);
+  background-color: var(--res-card-bg);
+  color: var(--res-white);
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.res-platform-card.is-featured {
+  border: 1.5px solid var(--res-orange);
+  background: linear-gradient(140deg, rgb(255 153 0 / 11%), transparent 60%), var(--res-card-bg);
+}
+
+.res-platform-card:hover,
+.res-roadmap-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--res-royal);
+  box-shadow: 0 12px 28px rgb(37 99 235 / 16%);
+  text-decoration: none;
+}
+
+.res-card-head,
+.res-roadmap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.res-pill-blue {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgb(37 99 235 / 20%);
+  color: #93C5FD;
+  border: 1px solid rgb(96 165 250 / 38%);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.res-platform-card h3,
+.res-roadmap-card h3 {
+  color: var(--res-white);
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.res-platform-card p,
+.res-roadmap-card p {
+  color: var(--res-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.res-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--res-orange);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.res-platform-card:hover .res-card-action {
+  color: var(--res-orange-hover);
+}
+
+.res-roadmap-track {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--res-orange);
+}
+
+.res-milestones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.res-milestone-chip {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: var(--res-navy-bg);
+  border: 1px solid var(--res-border);
+  color: var(--res-light-blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.res-roadmap-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--res-orange);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.res-roadmap-link:hover {
+  color: var(--res-orange-hover);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   6. Student Opportunities
+   -------------------------------------------------------------------------- */
+.res-opportunities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.res-opportunity-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 24px;
+  border-radius: var(--res-radius);
+  background-color: var(--res-card-bg);
+  border: 1px solid var(--res-border);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.res-opportunity-card:last-child {
+  grid-column: 1 / -1;
+}
+
+.res-opportunity-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--res-royal);
+  box-shadow: 0 12px 26px rgb(37 99 235 / 15%);
+}
+
+.res-opp-icon-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.res-opp-index {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--res-orange);
+  letter-spacing: 0.06em;
+}
+
+.res-opp-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.res-opp-body h3 {
+  color: var(--res-white);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.res-opp-body p {
+  color: var(--res-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.res-opp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  color: var(--res-orange);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.res-opp-link:hover {
+  color: var(--res-orange-hover);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   7. Final Call-to-Action
+   -------------------------------------------------------------------------- */
+.res-final-section {
+  margin-bottom: 0;
+}
+
+.res-final-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(28px, 4.5vw, 48px);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 86% 20%, rgb(255 153 0 / 22%), transparent 45%),
+    linear-gradient(125deg, var(--res-card-bg) 0%, #142D4E 55%, var(--res-royal) 100%);
+  border: 1.5px solid var(--res-orange);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 35%);
+}
+
+.res-final-copy {
+  max-width: 40rem;
+}
+
+.res-final-copy h2 {
+  color: var(--res-white);
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.res-final-copy p {
+  color: var(--res-light-blue);
+  font-size: 16.5px;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.res-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .res-page-root {
+    padding: 36px 28px 56px;
+  }
+
+  .res-timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .res-timeline::before {
+    content: none;
+  }
+
+  .res-tutorial-block {
+    grid-template-columns: 1fr;
+  }
+
+  .res-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .res-five-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .res-five-grid > :nth-child(1),
+  .res-five-grid > :nth-child(2),
+  .res-five-grid > :nth-child(3),
+  .res-five-grid > :nth-child(4) {
+    grid-column: span 1;
+  }
+
+  .res-five-grid > :nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .res-page-root {
+    padding: 26px 18px 48px;
+  }
+
+  .res-section-heading h2 {
+    white-space: normal;
+  }
+
+  .res-timeline,
+  .res-benefits-grid,
+  .res-five-grid,
+  .res-opportunities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .res-five-grid > :nth-child(5),
+  .res-opportunity-card:last-child {
+    grid-column: auto;
+  }
+
+  .res-hero-actions .res-btn,
+  .res-highlight-cta-row .res-btn,
+  .res-final-actions .res-btn {
+    width: 100%;
+  }
+
+  .res-opportunity-card {
+    flex-direction: column;
+  }
+
+  .res-opp-icon-col {
+    flex-direction: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .res-btn,
+  .res-timeline-card,
+  .res-benefit-card,
+  .res-platform-card,
+  .res-roadmap-card,
+  .res-opportunity-card {
+    transition: none;
+  }
+
+  .res-btn:hover,
+  .res-timeline-card:hover,
+  .res-benefit-card:hover,
+  .res-platform-card:hover,
+  .res-roadmap-card:hover,
+  .res-opportunity-card:hover {
+    transform: none;
+  }
+}
