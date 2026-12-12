@@ -103,7 +103,7 @@ export function Document({ site, urls, current, path, page, children }) {
         )}
         <link rel="stylesheet" href={urls.href('/styles/tokens.css?v=theme-2')} />
         <link rel="stylesheet" href={urls.href('/styles/base.css?v=shared-layout')} />
-        <link rel="stylesheet" href={urls.href('/styles/presentation.css?v=shared-layout')} />
+        <link rel="stylesheet" href={urls.href('/styles/presentation.css?v=theme-3')} />
         <link rel="stylesheet" href={urls.href('/styles/background.css?v=theme-2')} />
         <link rel="stylesheet" href={urls.href('/styles/shared.css?v=theme-2')} />
         {current === 'home' && <link rel="stylesheet" href={urls.href('/styles/home.css?v=shared-layout')} />}

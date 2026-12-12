@@ -55,7 +55,7 @@ export default function About({ urls }) {
     <div className="about-page">
 
       {/* HERO SECTION */}
-      <section className="about-hero">
+      <section className="about-hero" data-enter="">
 
         <div className="hero-content">
           <span className="hero-line"></span>

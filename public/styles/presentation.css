@@ -125,7 +125,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-enter] > .container {
+  [data-enter] > .container,
+  .about-hero[data-enter] > .hero-content {
     animation: arrive .65s ease-out both;
   }
 

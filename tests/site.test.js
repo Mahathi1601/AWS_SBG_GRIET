@@ -169,7 +169,8 @@ for (const base of ['', '/aws_griet']) {
       assert.ok(resources.includes(`poster="${tutorialPoster}"`));
       assert.ok(resources.includes(`src="${tutorialVideo}"`));
       assert.match(resources, /AWS Skill Builder Registration Guide/);
-      assert.equal((resources.match(/id="resource-skill-builder"/g) || []).length, 1);
+      assert.equal((resources.match(/id="skill-builder"/g) || []).length, 1);
+      assert.doesNotMatch(resources, /Resource Catalog|resource-catalog-heading|Start here|id="resource-skill-builder"/);
       assert.equal((await request(resourceStyles)).status, 200);
       assert.equal((await request(tutorialPoster)).status, 200);
       const video = await request(tutorialVideo, { headers: { Range: 'bytes=0-31' } });

@@ -1,7 +1,5 @@
 import { PageHero } from '../components/ui/PageHero.jsx';
 import { SectionHeading } from '../components/ui/SectionHeading.jsx';
-import { ResourceRow } from '../components/content/entries.jsx';
-import { EmptyState } from '../components/ui/primitives.jsx';
 
 const SKILL_BUILDER_INVITE_URL =
   'https://builder.aws.com?inviteId=b364306b-f25e-4ab9-85df-18c9ba038ffa';
@@ -333,7 +331,7 @@ function ResourceIcon({ name }) {
   }
 }
 
-export default function Resources({ data, site, urls }) {
+export default function Resources({ urls }) {
   return (
     <div className="res-page-root">
       <PageHero
@@ -581,63 +579,7 @@ export default function Resources({ data, site, urls }) {
             ))}
           </div>
         </section>
-
-        <ResourceCatalog site={site} data={data} />
       </div>
     </div>
-  );
-}
-
-function ResourceCatalog({ site, data }) {
-  const groups = data.resources.filter(([, items]) => items.length);
-
-  return (
-    <section className="res-section" aria-labelledby="resource-catalog-heading">
-      <SectionHeading id="resource-catalog-heading">Resource Catalog</SectionHeading>
-      {!!data.starting.length && (
-        <section className="panel">
-          <h3>Start here</h3>
-          <ol className="learning-list">
-            {data.starting.map((item) => (
-              <li key={item.id}>
-                <a href={'#resource-' + item.id}>{item.title}</a>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {!groups.length && (
-        <EmptyState
-          href={site.resourceFallbackUrl || site.institutionUrl}
-          label={
-            site.resourceFallbackUrl
-              ? 'Read the AWS cloud fundamentals guide'
-              : 'Visit the GRIET website'
-          }
-        >
-          Learning resources will appear here after review.
-        </EmptyState>
-      )}
-
-      {!!groups.length && (
-        <nav className="jump-links" aria-label="Browse by level">
-          {groups.map(([level]) => (
-            <a key={level} href={'#' + level}>
-              {level}
-            </a>
-          ))}
-        </nav>
-      )}
-
-      {groups.map(([level, items]) => (
-        <section className="section-gap" key={level} id={level}>
-          <h3 className="capitalize">{level}</h3>
-          {items.map((item) => (
-            <ResourceRow key={item.id} item={item} />
-          ))}
-        </section>
-      ))}
-    </section>
   );
 }

@@ -5,7 +5,6 @@
 .about-page {
   --aws-orange: #ff9900;
   --aws-yellow: #ffb13b;
-  --background: #061126;
   --card-bg: #111d32;
   --text: #f8fafc;
   --muted: #d0d7e2;
@@ -15,7 +14,6 @@
   margin: 0 auto;
   padding: 45px 50px 65px;
   color: var(--text);
-  background: var(--background);
   box-sizing: border-box;
   overflow: hidden;
 }
