@@ -1,4 +1,14 @@
 :root {
+  --page-background: #0b101d;
+  --page-card: #101625;
+  --page-control: #171c28;
+  --page-ink: #f5f6fa;
+  --page-muted: #d1d8e4;
+  --page-border: #2b3343;
+  --page-accent-hover: #ffb448;
+  --page-card-radius: .75rem;
+  --page-card-padding: clamp(1.125rem, 2.2vw, 1.5rem);
+  --page-card-gap: clamp(1rem, 2vw, 1.5rem);
   --color-navy: #232f3e;
   --color-orange: #ff9900;
   --color-white: #ffffff;

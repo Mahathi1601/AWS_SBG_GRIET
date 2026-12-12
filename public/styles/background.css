@@ -1,0 +1,81 @@
+main {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--page-background);
+  --focus: var(--color-orange);
+}
+
+.page-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(#aebcd409 1px, transparent 1px) 0 0 / 50px 50px,
+    linear-gradient(90deg, #aebcd409 1px, transparent 1px) 0 0 / 50px 50px,
+    radial-gradient(ellipse at 51% 83%, #a560173c, transparent 54%);
+}
+
+.page-backdrop::before,
+.page-backdrop::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 12%;
+  height: 7rem;
+  background: linear-gradient(145deg, #bc6305, transparent 68%);
+}
+
+.page-backdrop::before {
+  left: 0;
+  clip-path: polygon(0 24%, 66% 100%, 0 100%);
+}
+
+.page-backdrop::after {
+  right: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(220deg, #b86006, transparent 74%);
+}
+
+.page-outline {
+  position: absolute;
+  left: 20%;
+  top: 6%;
+  font-size: clamp(12rem, 44vw, 37rem);
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px #ff990055;
+}
+
+.page-dots {
+  position: absolute;
+  left: 12px;
+  top: 24px;
+  width: 64px;
+  height: 80px;
+  background: radial-gradient(circle, var(--color-orange) 1.4px, transparent 2px) 0 0 / 17px 17px;
+}
+
+.page-cloud {
+  position: absolute;
+  top: .65rem;
+  right: -.5rem;
+  width: 7.5rem;
+  color: var(--color-orange);
+}
+
+.page-backdrop--shared {
+  /* Keep the decorative artwork proportional across pages of different lengths. */
+  bottom: auto;
+  height: min(100%, 36.25rem);
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+
+@media (max-width: 767px) {
+  .page-dots { top: 8px; height: 34px; opacity: .7; }
+  .page-cloud { width: 5.4rem; opacity: .75; }
+  .page-backdrop--shared { height: min(100%, 30rem); }
+}

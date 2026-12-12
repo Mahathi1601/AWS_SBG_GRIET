@@ -11,7 +11,6 @@ import About from '../pages/About.jsx';
 import Events from '../pages/Events.jsx';
 import Resources from '../pages/Resources.jsx';
 import Team from '../pages/Team.jsx';
-import Gallery from '../pages/Gallery.jsx';
 import NotFound from '../pages/NotFound.jsx';
 import { registerDiscovery, robotsResponse } from './discovery.js';
 
@@ -21,7 +20,6 @@ const pages = {
   events: Events,
   resources: Resources,
   team: Team,
-  gallery: Gallery,
 };
 
 const fontDir = dirname(

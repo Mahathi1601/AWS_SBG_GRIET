@@ -1,3 +1,5 @@
+import { PageHero } from '../components/ui/PageHero.jsx';
+import { SectionHeading } from '../components/ui/SectionHeading.jsx';
 import React from "react";
 
 /* ---------- Data ---------- */
@@ -142,12 +144,12 @@ function initials(name) {
     .toUpperCase();
 }
 
-function MemberCard({ member }) {
+function MemberCard({ member, urls }) {
   return (
-    <article className="aws-card">
+    <article className="content-card aws-card">
       <div className="aws-ph">
-        <span className="aws-ph-fallback">{initials(member.name)}</span>
-        {member.image && <img src={member.image} alt="" />}
+        <span className="aws-ph-fallback" aria-hidden="true">{initials(member.name)}</span>
+        {member.image && <img src={urls.href(member.image)} alt="" loading="lazy" />}
       </div>
 
       <h3>{member.name}</h3>
@@ -165,7 +167,10 @@ function MemberCard({ member }) {
             rel="noopener noreferrer"
             aria-label={`${member.name} on LinkedIn`}
           >
-            in
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M8 10v7m4 0v-7m0 2.5a2.5 2.5 0 0 1 5 0V17M8 7.5h.01" />
+            </svg>
           </a>
         </div>
       )}
@@ -173,21 +178,17 @@ function MemberCard({ member }) {
   );
 }
 
-function Group({ group }) {
+function Group({ group, urls }) {
   return (
     <section
       id={`aws-section-${group.id}`}
       className="aws-group"
       data-group={group.id}
     >
-      <div className="aws-gh">
-        <Icon name={group.icon} />
-        <h2>{group.title}</h2>
-        <i />
-      </div>
+      <SectionHeading icon={<Icon name={group.icon} />}>{group.title}</SectionHeading>
       <div className="aws-grid">
         {group.members.map((m) => (
-          <MemberCard key={m.name} member={m} />
+          <MemberCard key={m.name} member={m} urls={urls} />
         ))}
       </div>
     </section>
@@ -197,34 +198,18 @@ function Group({ group }) {
 export default function Team({ urls }) {
   return (
     <div id="aws-team-page" className="aws-team-page">
-      <svg className="aws-cloud" viewBox="0 0 220 120" aria-hidden="true">
-        <path d="M40 112h130a34 34 0 0 0 4-68 44 44 0 0 0-84-12A40 40 0 0 0 40 112z" />
-      </svg>
-      <div className="aws-dots aws-dots-1" aria-hidden="true" />
-      <div className="aws-dots aws-dots-2" aria-hidden="true" />
-      <svg className="aws-sparks" viewBox="0 0 60 50" aria-hidden="true">
-        <path d="M8 18l6 18M28 8l-4 28M54 26L38 38" />
-      </svg>
-      <div className="aws-tri aws-tri-r" aria-hidden="true" />
-      <div className="aws-tri aws-tri-l" aria-hidden="true" />
+      <PageHero
+        title="Meet the"
+        accent="Team"
+        description="Meet the students building, learning, and growing the AWS community at GRIET."
+      />
 
-      <div className="aws-inner">
-        <header className="aws-head">
-          <h1>
-            Meet the <span>Builders</span>
-          </h1>
-          <p>
-            A passionate team of students building, learning, and growing the
-            AWS community at GRIET.
-          </p>
-        </header>
-
-        {/* Plain links: no JavaScript needed (your site blocks scripts on this page) */}
+      <div className="page-container page-sections">
         <nav className="aws-pills" aria-label="Jump to team section">
           {filters.map((f) => (
             <a
               key={f.id}
-              className="aws-pill"
+              className="theme-pill aws-pill"
               data-filter={f.id}
               href={f.id === "all" ? "#aws-team-page" : `#aws-section-${f.id}`}
             >
@@ -233,18 +218,9 @@ export default function Team({ urls }) {
           ))}
         </nav>
 
-       {groups.map((g) => (
-  <Group
-    key={g.id}
-    group={{
-      ...g,
-      members: g.members.map((m) => ({
-        ...m,
-        image: urls.href(m.image),
-      })),
-    }}
-  />
-))}
+        {groups.map((group) => (
+          <Group key={group.id} group={group} urls={urls} />
+        ))}
       </div>
     </div>
   );

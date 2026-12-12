@@ -19,7 +19,14 @@ const server = createApp({ content, publicRoot, urls }).listen(
   }
 );
 
+server.on('error', (error) => {
+  console.error('Website server failed:', error);
+  process.exitCode = 1;
+});
+
 function shutdown() {
+  if (!server.listening) return;
+
   server.close((error) => {
     if (error) {
       console.error(error);

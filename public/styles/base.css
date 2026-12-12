@@ -248,6 +248,19 @@ img {
   list-style: none;
 }
 
+.footer-socials a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: .25rem;
+}
+
+.footer-socials a:hover,
+.footer-socials a:focus-visible {
+  color: var(--color-orange);
+}
+
 .footer-socials svg {
   display: block;
   width: 2rem;
@@ -499,16 +512,8 @@ img {
   margin-block: var(--space-2);
 }
 
-.album + .album,
 .contact-grid section + section {
   margin-top: var(--space-7);
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--gap);
-  margin-block: var(--space-5);
 }
 
 .intro-grid .media {
@@ -567,14 +572,6 @@ img {
     align-self: start;
     gap: 0;
     min-width: 3rem;
-  }
-
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gallery-grid > :first-child {
-    grid-column: span 2;
   }
 
   .hero-grid:not(.with-photo)::after {
@@ -638,7 +635,4 @@ img {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   }
 
-  .gallery-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }

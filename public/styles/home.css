@@ -1,10 +1,8 @@
 .home-page {
-  --home-base: #0b101d;
   --home-panel: #101625;
   --home-ink: #f5f6fa;
   --home-muted: #d1d8e4;
   --home-orange: var(--color-orange);
-  background: var(--home-base);
   color: var(--home-ink);
 }
 
@@ -17,68 +15,6 @@
   position: relative;
   isolation: isolate;
   border-bottom: 1px solid #242a37;
-}
-
-.home-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  background:
-    linear-gradient(#aebcd409 1px, transparent 1px) 0 0 / 50px 50px,
-    linear-gradient(90deg, #aebcd409 1px, transparent 1px) 0 0 / 50px 50px,
-    radial-gradient(ellipse at 51% 83%, #a560173c, transparent 54%);
-}
-
-.home-backdrop::before,
-.home-backdrop::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 12%;
-  height: 7rem;
-  background: linear-gradient(145deg, #bc6305, transparent 68%);
-}
-
-.home-backdrop::before {
-  left: 0;
-  clip-path: polygon(0 24%, 66% 100%, 0 100%);
-}
-
-.home-backdrop::after {
-  right: 0;
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-  background: linear-gradient(220deg, #b86006, transparent 74%);
-}
-
-.home-outline {
-  position: absolute;
-  left: 20%;
-  top: 6%;
-  font-size: clamp(12rem, 44vw, 37rem);
-  font-weight: 800;
-  line-height: .9;
-  letter-spacing: -.06em;
-  color: transparent;
-  -webkit-text-stroke: 1px #ff990055;
-}
-
-.home-dots {
-  position: absolute;
-  left: 12px;
-  top: 24px;
-  width: 64px;
-  height: 80px;
-  background: radial-gradient(circle, var(--home-orange) 1.4px, transparent 2px) 0 0 / 17px 17px;
-}
-
-.home-cloud {
-  position: absolute;
-  top: .65rem;
-  right: -.5rem;
-  width: 7.5rem;
-  color: var(--home-orange);
 }
 
 .home-hero-content {
@@ -238,17 +174,7 @@
 .home-card:hover .home-card-copy > span { text-decoration: underline; }
 
 @media (min-width: 64rem) {
-  body[data-page="home"] .site-header-inner {
-    width: min(91%, 75rem);
-    min-height: 3.8rem;
-    padding-block: .5rem;
-  }
   .home-hero-content { padding-top: 6rem; }
-  body[data-page="home"] .brand,
-  body[data-page="home"] .brand-campus { font-size: 1.35rem; }
-  body[data-page="home"] .nav-wide { display: block; }
-  body[data-page="home"] .nav-compact { display: none; }
-  body[data-page="home"] .nav-links { display: flex; }
 }
 
 @media (max-width: 899px) {
@@ -264,8 +190,6 @@
   }
 
   .home-hero h1 { font-size: clamp(2.65rem, 9vw, 4rem); }
-  .home-dots { top: 8px; height: 34px; opacity: .7; }
-  .home-cloud { width: 5.4rem; opacity: .75; }
   .home-introduction { padding-block: 1.9rem 2rem; }
   .home-section-title, .home-about-copy, .home-team-link { margin-inline: 0; }
 }

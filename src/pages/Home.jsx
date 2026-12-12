@@ -1,3 +1,5 @@
+import { PageBackground } from '../components/ui/PageBackground.jsx';
+
 const principles = [
   ['book', 'Learn', 'Workshops'],
   ['terminal', 'Build', 'Cloud projects'],
@@ -36,13 +38,7 @@ export default function Home({ page, urls }) {
   return (
     <div className="home-page">
       <section className="home-hero" aria-labelledby="hero-title">
-        <div className="home-backdrop" aria-hidden="true">
-          <span className="home-outline">AWS</span>
-          <span className="home-dots" />
-          <svg className="home-cloud" viewBox="0 0 140 84" fill="none" stroke="currentColor" strokeWidth="2" focusable="false">
-            <path d="M139 77H29a24 24 0 1 1 11-45A32 32 0 0 1 101 23a27 27 0 0 1 38 22" />
-          </svg>
-        </div>
+        <PageBackground />
         <div className="home-container home-hero-content">
           <div>
             <h1 id="hero-title">Build with<br /><span>AWS</span> at<br />GRIET.</h1>

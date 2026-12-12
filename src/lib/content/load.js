@@ -4,7 +4,7 @@ import matter from 'gray-matter';
 import { routes } from '../../config/routes.js';
 import { schemas } from './schema.js';
 
-const collections = ['events', 'resources', 'people', 'albums'];
+const collections = ['events', 'resources', 'people'];
 
 export function loadContent(root, publicRoot) {
   function read(collection, filename) {
@@ -54,20 +54,10 @@ export function loadContent(root, publicRoot) {
     throw new Error('Resource startOrder values must be unique.');
   }
 
-  for (const album of data.albums) {
-    if (
-      album.eventId &&
-      !data.events.some((event) => event.id === album.eventId)
-    ) {
-      throw new Error(`Album ${album.id} must reference a published event.`);
-    }
-  }
-
   const media = [
     site.hero,
     ...data.events.map((event) => event.cover),
     ...data.people.map((person) => person.portrait),
-    ...data.albums.flatMap((album) => album.photos),
   ];
 
   for (const image of media.filter(Boolean)) {

@@ -1,3 +1,4 @@
+import { PageHero } from '../components/ui/PageHero.jsx';
 import { EmptyState, OptionalLink, Prose } from '../components/ui/primitives.jsx';
 import { fullDate, ist } from '../lib/catalog.js';
 
@@ -68,13 +69,6 @@ function EventCover({ event, urls }) {
   </div>;
 }
 
-function Cloud({ className }) {
-  return <svg className={className} viewBox="0 -16 220 128" aria-hidden="true" focusable="false">
-    <path d="M39 106a34 34 0 1 1 12-66 48 48 0 0 1 91-14 37 37 0 0 1 53 38 22 22 0 0 1 0 42Z"
-      fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-  </svg>;
-}
-
 function EventCard({ event, urls }) {
   const date = fullDate(event.startAt);
   const endDate = fullDate(event.endAt);
@@ -102,7 +96,6 @@ function EventCard({ event, urls }) {
         </OptionalLink>}
         {hasRegistration && <small className="schedule-deadline">Closes {fullDate(event.closesAt)}, {clock(event.closesAt)} IST</small>}
         {event.recapUrl && <a href={event.recapUrl}>Read the recap</a>}
-        {event.album && <a href={urls.href('/gallery/#album-' + event.album.id)}>View photos</a>}
       </div>
     </div>
   </article>;
@@ -121,7 +114,6 @@ function ArchiveCard({ event, urls }) {
           <Icon name="play" /><span className="archive-recap-label">View Recap</span> <span aria-hidden="true">→</span>
           {event.recapUrl && <span className="events-sr-only"> for {event.title}</span>}
         </OptionalLink>}
-        {event.album && <a href={urls.href('/gallery/#album-' + event.album.id)}>View photos</a>}
       </div>
     </div>
   </article>;
@@ -143,13 +135,7 @@ export default function Events({ page, data, urls, eventQuery }) {
   const past = archive.filter(matches);
 
   return <div className="events-page">
-    <div className="events-decoration" aria-hidden="true">
-      <Cloud className="events-cloud events-cloud-top" />
-      <Cloud className="events-cloud events-cloud-bottom" />
-    </div>
-    <header className="events-intro" data-enter=""><div className="container">
-      <h1>Events &amp; <span>Workshops</span></h1>
-      <p>{page.intro}</p>
+    <PageHero className="events-intro" title="Events &amp;" accent="Workshops" description={page.intro}>
       <form className="events-controls" method="get" action={urls.href('/events/')} role="search" aria-label="Find events">
         <div className="events-search">
           <label className="events-sr-only" htmlFor="event-search">Search events</label>
@@ -161,7 +147,7 @@ export default function Events({ page, data, urls, eventQuery }) {
             aria-pressed={key === topic}>{label}</button>)}
         </div>
       </form>
-    </div></header>
+    </PageHero>
 
     <div className="container events-schedule">
       <section aria-labelledby="upcoming-events">

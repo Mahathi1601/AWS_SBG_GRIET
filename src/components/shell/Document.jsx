@@ -1,3 +1,4 @@
+import { PageBackground } from '../ui/PageBackground.jsx';
 import { routes } from '../../config/routes.js';
 import { SocialIcons } from '../ui/SocialIcons.jsx';
 
@@ -51,7 +52,7 @@ export function SiteFooter({ site, urls }) {
       <div className="container wrap footer-grid">
         <div>
           <p className="footer-brand">{site.displayName}</p>
-          <a href={site.institutionUrl}>{site.institutionName}</a>
+          <p>{site.institutionName}</p>
         </div>
         <div className="footer-navigation">
           <nav aria-label="Footer navigation">
@@ -100,15 +101,20 @@ export function Document({ site, urls, current, path, page, children }) {
             <meta property="og:image:alt" content={site.hero.alt} />
           </>
         )}
-        <link rel="stylesheet" href={urls.href('/styles/tokens.css')} />
-        <link rel="stylesheet" href={urls.href('/styles/base.css?v=contact-footer')} />
-        <link rel="stylesheet" href={urls.href('/styles/presentation.css?v=contact-footer')} />
-        {current === 'home' && <link rel="stylesheet" href={urls.href('/styles/home.css?v=club-home')} />}
-        {current === 'about' && <link rel="stylesheet" href={urls.href('/styles/about.css')} />}
+        <link rel="stylesheet" href={urls.href('/styles/tokens.css?v=theme-2')} />
+        <link rel="stylesheet" href={urls.href('/styles/base.css?v=shared-layout')} />
+        <link rel="stylesheet" href={urls.href('/styles/presentation.css?v=shared-layout')} />
+        <link rel="stylesheet" href={urls.href('/styles/background.css?v=theme-2')} />
+        <link rel="stylesheet" href={urls.href('/styles/shared.css?v=theme-2')} />
+        {current === 'home' && <link rel="stylesheet" href={urls.href('/styles/home.css?v=shared-layout')} />}
+        {current === 'about' && <link rel="stylesheet" href={urls.href('/styles/about.css?v=theme-2')} />}
         {current === 'events' && (
-          <link rel="stylesheet" href={urls.href('/styles/events.css?v=contact-footer')} />
+          <link rel="stylesheet" href={urls.href('/styles/events.css?v=theme-2')} />
         )}
-        {current === 'team' && <link rel="stylesheet" href={urls.href('/styles/team.css')} />}
+        {current === 'resources' && (
+          <link rel="stylesheet" href={urls.href('/styles/resources.css?v=theme-2')} />
+        )}
+        {current === 'team' && <link rel="stylesheet" href={urls.href('/styles/team.css?v=theme-2')} />}
       </head>
       <body data-page={current}>
         <a className="skip-link" href="#main-content">
@@ -116,6 +122,7 @@ export function Document({ site, urls, current, path, page, children }) {
         </a>
         <SiteHeader site={site} urls={urls} current={current} />
         <main id="main-content" tabIndex={-1}>
+          {current !== 'home' && <PageBackground shared />}
           {children}
         </main>
         <SiteFooter site={site} urls={urls} />
