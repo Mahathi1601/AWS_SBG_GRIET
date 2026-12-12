@@ -142,12 +142,12 @@ function initials(name) {
     .toUpperCase();
 }
 
-function MemberCard({ member, urls }) {
+function MemberCard({ member }) {
   return (
     <article className="aws-card">
       <div className="aws-ph">
-        <span className="aws-ph-fallback" aria-hidden="true">{initials(member.name)}</span>
-        {member.image && <img src={urls.href(member.image)} alt="" loading="lazy" />}
+        <span className="aws-ph-fallback">{initials(member.name)}</span>
+        {member.image && <img src={member.image} alt="" />}
       </div>
 
       <h3>{member.name}</h3>
@@ -173,7 +173,7 @@ function MemberCard({ member, urls }) {
   );
 }
 
-function Group({ group, urls }) {
+function Group({ group }) {
   return (
     <section
       id={`aws-section-${group.id}`}
@@ -187,7 +187,7 @@ function Group({ group, urls }) {
       </div>
       <div className="aws-grid">
         {group.members.map((m) => (
-          <MemberCard key={m.name} member={m} urls={urls} />
+          <MemberCard key={m.name} member={m} />
         ))}
       </div>
     </section>
@@ -233,9 +233,18 @@ export default function Team({ urls }) {
           ))}
         </nav>
 
-        {groups.map((group) => (
-          <Group key={group.id} group={group} urls={urls} />
-        ))}
+       {groups.map((g) => (
+  <Group
+    key={g.id}
+    group={{
+      ...g,
+      members: g.members.map((m) => ({
+        ...m,
+        image: urls.href(m.image),
+      })),
+    }}
+  />
+))}
       </div>
     </div>
   );
