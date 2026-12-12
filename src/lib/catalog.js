@@ -9,9 +9,6 @@ export const peopleGroups = [
 const byId = (a, b) => a.id.localeCompare(b.id);
 
 export function catalog(data, now) {
-  const albums = [...data.albums].sort(
-    (a, b) => b.date.localeCompare(a.date) || byId(a, b)
-  );
 
   const events = data.events.map((event) => {
     const start = Date.parse(event.startAt);
@@ -37,7 +34,6 @@ export function catalog(data, now) {
       scheduled,
       canRegister,
       status,
-      album: albums.find((album) => album.eventId === event.id),
     };
   });
 
@@ -60,12 +56,10 @@ export function catalog(data, now) {
     .sort((a, b) => a.startOrder - b.startOrder);
 
   return {
-    albums,
     upcoming,
     past,
     starting,
     featured: upcoming.find((event) => event.scheduled),
-    eventsById: new Map(events.map((event) => [event.id, event])),
     resources: levels.map((level) => [
       level,
       data.resources

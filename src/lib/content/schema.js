@@ -145,12 +145,4 @@ export const schemas = {
     group: z.enum(['faculty', 'student-leadership', 'contributors']),
     portrait: media.optional(),
   }),
-
-  albums: z.object({
-    ...editorial,
-    occasionTitle: text,
-    date,
-    photos: z.array(media).min(1),
-    eventId: id.optional(),
-  }),
 };
