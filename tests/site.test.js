@@ -18,7 +18,6 @@ test('registration closes at the cutoff and the event archives at its end', () =
   };
   const data = {
     events: [event],
-    albums: [],
     people: [],
     resources: [],
     site: {},
@@ -54,6 +53,12 @@ test('editorial URLs require HTTPS and exclude credentials', () => {
     assert.equal(result.success, false);
   }
 });
+
+const socialLinks = [
+  ['Instagram', 'https://www.instagram.com/aws.sbg_griet/'],
+  ['Meetup', 'https://www.meetup.com/aws-sbg-at-gokaraju-rangaraju-inst-of-engineering-and-tech/'],
+  ['LinkedIn', 'https://www.linkedin.com/company/aws-student-builder-group-at-griet/posts/?feedView=all'],
+];
 
 for (const base of ['', '/aws_griet']) {
   test(
@@ -95,7 +100,7 @@ for (const base of ['', '/aws_griet']) {
           response.headers
             .get('content-security-policy')
             .includes(
-              route.key === 'home' ? "script-src 'self'" : "script-src 'none'"
+              "script-src 'none'"
             )
         );
 
@@ -107,6 +112,15 @@ for (const base of ['', '/aws_griet']) {
           html.includes(`href="${base}${route.path}" aria-current="page"`)
         );
         assert.ok(html.includes('href="#main-content"'));
+        assert.equal((html.match(/id="contact"/g) || []).length, 1);
+        assert.equal((html.match(/class="page-backdrop\b/g) || []).length, 1);
+        assert.ok(html.includes(`href="${base}/styles/background.css?v=theme-2"`));
+        assert.doesNotMatch(html, /href="[^"]*\/gallery\//);
+        for (const [name, destination] of socialLinks) {
+          assert.ok(html.includes(
+            `href="${destination}" target="_blank" rel="noopener noreferrer" aria-label="${name}"`
+          ));
+        }
 
         for (const link of html.matchAll(/href="([^"]+)"/g)) {
           if (link[1].startsWith('/')) {
@@ -132,7 +146,7 @@ for (const base of ['', '/aws_griet']) {
 
       for (const [route, portraitCount] of [['about', 4], ['team', 10]]) {
         const html = documents.get(base + '/' + route + '/');
-        assert.ok(html.includes(`href="${base}/styles/${route}.css"`));
+        assert.ok(html.includes(`href="${base}/styles/${route}.css?v=theme-2"`));
         assert.equal((html.match(/<main\b/g) || []).length, 1);
         assert.equal((await request(base + '/styles/' + route + '.css')).status, 200);
 
@@ -147,21 +161,51 @@ for (const base of ['', '/aws_griet']) {
         }
       }
 
+      const resources = documents.get(base + '/resources/');
+      const resourceStyles = base + '/styles/resources.css?v=theme-2';
+      const tutorialPoster = base + '/images/skill-builder-tutorial-thumb.jpg';
+      const tutorialVideo = base + '/AWS%20Registration%20video.mp4';
+      assert.ok(resources.includes(`href="${resourceStyles}"`));
+      assert.ok(resources.includes(`poster="${tutorialPoster}"`));
+      assert.ok(resources.includes(`src="${tutorialVideo}"`));
+      assert.match(resources, /AWS Skill Builder Registration Guide/);
+      assert.equal((resources.match(/id="skill-builder"/g) || []).length, 1);
+      assert.doesNotMatch(resources, /Resource Catalog|resource-catalog-heading|Start here|id="resource-skill-builder"/);
+      assert.equal((await request(resourceStyles)).status, 200);
+      assert.equal((await request(tutorialPoster)).status, 200);
+      const video = await request(tutorialVideo, { headers: { Range: 'bytes=0-31' } });
+      assert.equal(video.status, 206);
+      assert.match(video.headers.get('content-type'), /^video\/mp4/);
+      assert.equal((await video.arrayBuffer()).byteLength, 32);
+
       for (const path of [
         '/styles/tokens.css',
         '/styles/base.css',
         '/styles/presentation.css',
         '/fonts/open-sans-latin-wght-normal.woff2',
-        '/effects/hero-shader.js',
+        '/styles/home.css?v=shared-layout',
+        '/images/home-learning-resources.svg',
+        '/images/events-bootcamp.jpg',
         '/images/griet-campus.jpg',
-        '/images/aws-watermark.svg.png',
+        '/styles/background.css?v=theme-2',
+        '/styles/shared.css?v=theme-2',
       ]) {
         const response = await request(base + path);
         assert.equal(response.status, 200, path);
         await response.arrayBuffer();
       }
 
-      assert.equal((await request(base + '/missing/')).status, 404);
+      const missing = await request(base + '/missing/');
+      assert.equal(missing.status, 404);
+      assert.match(await missing.text(), /<footer id="contact"/);
+      for (const path of ['/contact', '/contact/']) {
+        const legacy = await request(base + path, { redirect: 'manual' });
+        assert.equal(legacy.status, 308);
+        assert.equal(legacy.headers.get('location'), base + '/#contact');
+      }
+      const homeHtml = documents.get(base + '/');
+      assert.match(homeHtml, /class="home-destinations"/);
+      assert.doesNotMatch(homeHtml, /griet-campus\.jpg|<script\b/);
       assert.equal(
         (await request(base + '/src/content/site/main.md')).status,
         404
@@ -169,7 +213,13 @@ for (const base of ['', '/aws_griet']) {
       assert.equal((await request('/healthz')).status, 200);
 
       const sitemap = await request(base + '/sitemap.xml');
-      assert.equal((await sitemap.text()).match(/<loc>/g).length, 7);
+      const sitemapXml = await sitemap.text();
+      assert.equal((sitemapXml.match(/<loc>/g) || []).length, 5);
+      assert.doesNotMatch(sitemapXml, /\/gallery\//);
+      for (const path of ['/gallery', '/gallery/']) {
+        assert.equal((await request(base + path)).status, 404);
+      }
+      assert.doesNotMatch(sitemapXml, /\/contact\//);
 
       const events = await request(base + '/events/');
       const eventsHtml = await events.text();

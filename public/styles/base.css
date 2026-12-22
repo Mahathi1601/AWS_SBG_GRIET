@@ -221,18 +221,59 @@ img {
 
 .site-footer {
   --focus: var(--inverse-ink);
-  background: var(--inverse);
+  background: #0d1322;
   color: var(--inverse-ink);
-  padding-block: var(--space-7);
+  padding-block: clamp(2.25rem, 5.8vw, 4rem);
+  border-top: 2px solid var(--color-orange);
 }
 
 .footer-grid {
+  width: min(calc(100% - 2.5rem), 93%, 75rem);
   display: grid;
   gap: var(--space-5);
 }
 
 .footer-brand {
   font-weight: 700;
+  font-size: clamp(1.3rem, 2.7vw, 1.9rem);
+  line-height: 1.25;
+  margin-bottom: .35rem;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1.25rem;
+  margin: .7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-socials a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: .25rem;
+}
+
+.footer-socials a:hover,
+.footer-socials a:focus-visible {
+  color: var(--color-orange);
+}
+
+.footer-socials svg {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 64rem) {
+  .footer-navigation { justify-self: end; }
 }
 
 .footer-links {
@@ -471,16 +512,8 @@ img {
   margin-block: var(--space-2);
 }
 
-.album + .album,
 .contact-grid section + section {
   margin-top: var(--space-7);
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--gap);
-  margin-block: var(--space-5);
 }
 
 .intro-grid .media {
@@ -539,14 +572,6 @@ img {
     align-self: start;
     gap: 0;
     min-width: 3rem;
-  }
-
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gallery-grid > :first-child {
-    grid-column: span 2;
   }
 
   .hero-grid:not(.with-photo)::after {
@@ -610,7 +635,4 @@ img {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   }
 
-  .gallery-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }

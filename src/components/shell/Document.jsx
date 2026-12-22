@@ -1,10 +1,12 @@
+import { PageBackground } from '../ui/PageBackground.jsx';
 import { routes } from '../../config/routes.js';
+import { SocialIcons } from '../ui/SocialIcons.jsx';
 
 function Navigation({ urls, current }) {
   return (
     <nav aria-label="Main navigation">
       <ul className="nav-links">
-        {routes.filter(route => current !== 'events' || route.key !== 'contact').map((route) => (
+        {routes.map((route) => (
           <li key={route.key}>
             <a
               href={urls.href(route.path)}
@@ -44,33 +46,26 @@ export function SiteHeader({ site, urls, current }) {
   );
 }
 
-export function SiteFooter({ site, urls, current }) {
+export function SiteFooter({ site, urls }) {
   return (
-    <footer className="site-footer closing">
+    <footer id="contact" className="site-footer closing" aria-label="Contact">
       <div className="container wrap footer-grid">
         <div>
           <p className="footer-brand">{site.displayName}</p>
-          <a href={site.institutionUrl}>{site.institutionName}</a>
+          <p>{site.institutionName}</p>
         </div>
-        <nav aria-label="Footer navigation">
-          <ul className="footer-links">
-            {routes.filter(route => current !== 'events' || route.key !== 'contact').map((route) => (
-              <li key={route.key}>
-                <a href={urls.href(route.path)}>{route.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        {current !== 'events' && <p className="photo-credits">
-          Campus image from the{' '}
-          <a href="https://sushmitha1912.github.io/aws_griet/">GRIET club demo</a>.
-          {urls.demo && (
-            <>
-              {' '}
-              Sample photography from <a href="https://unsplash.com/">Unsplash</a>.
-            </>
-          )}
-        </p>}
+        <div className="footer-navigation">
+          <nav aria-label="Footer navigation">
+            <ul className="footer-links">
+              {routes.map((route) => (
+                <li key={route.key}>
+                  <a href={urls.href(route.path)}>{route.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <SocialIcons />
+        </div>
       </div>
     </footer>
   );
@@ -106,21 +101,20 @@ export function Document({ site, urls, current, path, page, children }) {
             <meta property="og:image:alt" content={site.hero.alt} />
           </>
         )}
-        <link rel="stylesheet" href={urls.href('/styles/tokens.css')} />
-        <link rel="stylesheet" href={urls.href('/styles/base.css')} />
-        <link rel="stylesheet" href={urls.href('/styles/presentation.css')} />
-        {current === 'about' && <link rel="stylesheet" href={urls.href('/styles/about.css')} />}
-        {current === 'events' && <link rel="stylesheet" href={urls.href('/styles/events.css?v=vertical-cards-1')} />}
-        {current === 'team' && <link rel="stylesheet" href={urls.href('/styles/team.css')} />}
-        {current === 'home' && (
-          <script src={urls.href('/effects/hero-shader.js')} defer />
+        <link rel="stylesheet" href={urls.href('/styles/tokens.css?v=theme-2')} />
+        <link rel="stylesheet" href={urls.href('/styles/base.css?v=shared-layout')} />
+        <link rel="stylesheet" href={urls.href('/styles/presentation.css?v=theme-3')} />
+        <link rel="stylesheet" href={urls.href('/styles/background.css?v=theme-2')} />
+        <link rel="stylesheet" href={urls.href('/styles/shared.css?v=theme-2')} />
+        {current === 'home' && <link rel="stylesheet" href={urls.href('/styles/home.css?v=shared-layout')} />}
+        {current === 'about' && <link rel="stylesheet" href={urls.href('/styles/about.css?v=theme-2')} />}
+        {current === 'events' && (
+          <link rel="stylesheet" href={urls.href('/styles/events.css?v=vertical-cards-1')} />
         )}
-        {current === 'home' && (
-          <script
-            type="module"
-            src={urls.href('/assets/moments/moments.js')}
-          />
+        {current === 'resources' && (
+          <link rel="stylesheet" href={urls.href('/styles/resources.css?v=theme-2')} />
         )}
+        {current === 'team' && <link rel="stylesheet" href={urls.href('/styles/team.css?v=theme-2')} />}
       </head>
       <body data-page={current}>
         <a className="skip-link" href="#main-content">
@@ -128,9 +122,10 @@ export function Document({ site, urls, current, path, page, children }) {
         </a>
         <SiteHeader site={site} urls={urls} current={current} />
         <main id="main-content" tabIndex={-1}>
+          {current !== 'home' && <PageBackground shared />}
           {children}
         </main>
-        <SiteFooter site={site} urls={urls} current={current} />
+        <SiteFooter site={site} urls={urls} />
       </body>
     </html>
   );

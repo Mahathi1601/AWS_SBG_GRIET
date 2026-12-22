@@ -1,0 +1,63 @@
+.res-page-root { color: var(--page-ink); }
+.res-page-root .page-sections { --line: var(--page-border); --surface-subtle: var(--page-card); --muted: var(--page-muted); }
+.res-section { min-width: 0; scroll-margin-top: 1rem; }
+.res-section-lead,
+.res-highlight-lead { max-width: var(--measure); color: var(--page-muted); }
+.res-section-lead { margin-bottom: 1.25rem; }
+.res-highlight-banner h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .5rem; }
+
+.res-callout-note {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  margin-block: 1.25rem;
+  padding: .75rem 1rem;
+  border-left: 2px solid var(--color-orange);
+  color: var(--page-muted);
+}
+.res-callout-icon { color: var(--color-orange); font-weight: 800; }
+.res-tutorial-block { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--page-card-gap); }
+.res-tutorial-block h3 { margin-bottom: .75rem; }
+.res-timeline,
+.res-tutorial-checklist { margin: 0; padding-left: 1.375rem; }
+.res-timeline li + li { margin-top: .625rem; }
+.res-timeline li::marker { color: var(--color-orange); }
+.res-tutorial-checklist { margin-top: 1rem; color: var(--page-muted); }
+.res-tutorial-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: .5rem; background: var(--page-background); }
+
+.res-benefits-grid,
+.res-five-grid,
+.res-opportunities-grid { display: grid; gap: var(--page-card-gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.res-opportunities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.res-benefit-visual,
+.res-card-head,
+.res-roadmap-top,
+.res-opp-icon-col { margin-bottom: .625rem; }
+.res-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.res-icon-frame { color: var(--color-orange); }
+.res-icon-frame svg { display: block; width: 1.75rem; height: 1.75rem; }
+.res-card-meta { color: var(--page-muted); font-size: .875rem; }
+.res-platform-card,
+.res-roadmap-card { display: flex; flex-direction: column; }
+.res-platform-card { text-decoration: none; }
+.res-platform-card:hover { border-color: var(--color-orange); }
+.res-card-action,
+.res-roadmap-link,
+.res-opp-link { color: var(--color-orange); font-weight: 600; }
+.res-card-action,
+.res-roadmap-link { margin-top: auto; padding-top: .875rem; }
+.res-opp-link { display: inline-block; margin-top: .875rem; }
+.res-milestones { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .75rem; }
+.res-milestone-chip { border: 1px solid var(--page-border); border-radius: .375rem; padding: .125rem .375rem; color: var(--page-muted); font-size: .8125rem; }
+
+@media (max-width: 56rem) {
+  .res-benefits-grid,
+  .res-five-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .res-tutorial-block { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 36rem) {
+  .res-benefits-grid,
+  .res-five-grid,
+  .res-opportunities-grid { grid-template-columns: minmax(0, 1fr); }
+}
