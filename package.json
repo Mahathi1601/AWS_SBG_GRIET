@@ -7,7 +7,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "build": "esbuild src/server/start.js --bundle --platform=node --format=esm --packages=external --jsx=automatic --outfile=dist/server.mjs",
+    "build": "esbuild src/server/start.js --bundle --platform=node --format=esm --packages=external --jsx=automatic --outfile=dist/server.mjs && esbuild src/serverless.js --bundle --platform=node --format=esm --packages=external --jsx=automatic --outfile=dist/serverless.mjs",
     "start": "node dist/server.mjs",
     "check:content": "node scripts/check-content.js",
     "test": "npm run build && node --test"

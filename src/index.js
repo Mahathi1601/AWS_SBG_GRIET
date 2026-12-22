@@ -1,12 +1,7 @@
 import express from 'express';
-import { resolve } from 'node:path';
-import { createApp } from './server/app.js';
-import { loadContent } from './lib/content/load.js';
-import { urlSettings } from './lib/urls.js';
+import serverlessApp from '../dist/serverless.mjs';
 
 const app = express();
-const publicRoot = resolve('public');
-const content = loadContent(resolve('src/content'), publicRoot);
-const urls = urlSettings(process.env);
+app.use(serverlessApp);
 
-export default createApp({ app, content, publicRoot, urls });
+export default app;
