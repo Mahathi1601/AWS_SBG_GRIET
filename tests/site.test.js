@@ -1,11 +1,43 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { join } from 'node:path';
 import { execPath } from 'node:process';
 import { spawn } from 'node:child_process';
 import { test } from 'node:test';
+import { pathToFileURL } from 'node:url';
+import { build } from 'esbuild';
 import { routes } from '../src/config/routes.js';
 import { catalog } from '../src/lib/catalog.js';
 import { schemas } from '../src/lib/content/schema.js';
+
+test('Vercel Express entrypoint serves the site', async (t) => {
+  const directory = await mkdtemp(join(process.cwd(), '.vercel-test-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const outfile = join(directory, 'index.mjs');
+  await build({
+    entryPoints: ['src/index.js'],
+    bundle: true,
+    platform: 'node',
+    format: 'esm',
+    packages: 'external',
+    jsx: 'automatic',
+    outfile,
+  });
+  const { default: vercelApp } = await import(pathToFileURL(outfile).href);
+  const server = vercelApp.listen(0, '127.0.0.1');
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  await once(server, 'listening');
+
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const health = await fetch(`${origin}/healthz`);
+  assert.equal(health.status, 200);
+  assert.equal(await health.text(), 'ok');
+
+  const home = await fetch(origin);
+  assert.equal(home.status, 200);
+  assert.match(await home.text(), /AWS Student Builder Group/);
+});
 
 test('registration closes at the cutoff and the event archives at its end', () => {
   const event = {
