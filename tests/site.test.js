@@ -171,10 +171,19 @@ for (const base of ['', '/aws_griet']) {
       const sitemap = await request(base + '/sitemap.xml');
       assert.equal((await sitemap.text()).match(/<loc>/g).length, 7);
 
-      const events = await request(base + '/events/?q=bedrock&topic=genai');
+      const events = await request(base + '/events/');
       const eventsHtml = await events.text();
-      assert.match(eventsHtml, /value="genai"[^>]*aria-pressed="true"[^>]*>Generative AI/);
-      assert.doesNotMatch(eventsHtml, /events-bootcamp\.jpg|>Contact<|Join Club/);
+      assert.match(eventsHtml, /Cloud Verse/);
+      assert.match(eventsHtml, /January 20–21/);
+      assert.match(eventsHtml, /Hands-on Workshop<br\s*\/?>AWS Amplify and AWS Bedrock<\/p>/);
+      assert.match(eventsHtml, /GRIET College/);
+      assert.match(eventsHtml, /<a [^>]*href="https:\/\/forms\.gle\/eqs7jerkrYs9kdkC8">Register Now/);
+      assert.doesNotMatch(eventsHtml, /Date and time to be announced|schedule-deadline/);
+      assert.match(eventsHtml, /cloud-verse\.jpg/);
+      assert.doesNotMatch(eventsHtml, /events-filters|Past Events|events-bootcamp\.jpg|>Contact<|Join Club/);
+
+      const search = await request(base + '/events/?q=lambda&topic=serverless');
+      assert.match(await search.text(), /No upcoming events match your search/);
 
       const robots = await request('/robots.txt');
       assert.match(
