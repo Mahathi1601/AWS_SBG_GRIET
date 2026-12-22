@@ -1,7 +1,7 @@
 {
   "functions": {
     "src/index.js": {
-      "includeFiles": "src/content/**/*.md"
+      "includeFiles": "{src/content/**/*.md,node_modules/@fontsource-variable/open-sans/**/*}"
     }
   }
 }
