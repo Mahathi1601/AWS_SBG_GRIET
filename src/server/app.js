@@ -27,13 +27,13 @@ const fontDir = dirname(
 );
 
 export function createApp({
+  app = express(),
   content,
   publicRoot,
   urls,
   clock = Date.now,
   logger = console,
 }) {
-  const app = express();
   app.disable('x-powered-by');
 
   app.use((_req, res, next) => {
