@@ -5,7 +5,7 @@ import { fullDate, ist } from '../lib/catalog.js';
 const cloudVerse = {
   id: 'cloud-verse',
   title: 'Cloud Verse',
-  dateLabel: 'January 20–21',
+  dateLabel: 'January 19–20',
   format: 'Hands-on Workshop',
   summary: 'AWS Amplify and AWS Bedrock',
   venueLabel: 'GRIET College',
