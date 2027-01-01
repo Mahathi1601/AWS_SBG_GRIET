@@ -155,7 +155,7 @@ export function createApp({
           const params = new URLSearchParams();
           params.set('step', String(step));
           for (const [name, value] of Object.entries({ ...fields, ...extra })) {
-            if (name !== 'section' && name !== 'paymentScreenshot' && value !== undefined) {
+            if (name !== 'paymentScreenshot' && value !== undefined) {
               params.set(name, String(value));
             }
           }
