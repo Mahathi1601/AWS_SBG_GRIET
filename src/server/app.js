@@ -144,7 +144,12 @@ export function createApp({
     async (req, res, next) => {
       try {
         const fields = req.body || {};
-        const formSection = String(fields.section || '').trim();
+        let formSection = String(fields.section || '').trim();
+        if (!formSection) {
+          if (req.file) formSection = '3';
+          else if (fields.paymentDone) formSection = '2';
+          else if (fields.registrationType) formSection = '1';
+        }
         const forwardTo = (step, extra = {}) => {
           const params = new URLSearchParams();
           params.set('step', String(step));
@@ -183,8 +188,11 @@ export function createApp({
           return forwardTo(3);
         }
 
+        if (formSection === '4') {
+          formSection = '3';
+        }
         if (formSection !== '3') {
-          return res.status(400).type('text').send('Invalid registration section.');
+          return res.status(400).type('text').send(`Invalid registration section: ${formSection || 'missing'}.`);
         }
 
         const required = [
