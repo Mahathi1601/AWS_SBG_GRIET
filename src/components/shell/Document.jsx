@@ -111,6 +111,9 @@ export function Document({ site, urls, current, path, page, children }) {
         {current === 'events' && (
           <link rel="stylesheet" href={urls.href('/styles/events.css?v=vertical-cards-1')} />
         )}
+        {current === 'registration' && (
+          <link rel="stylesheet" href={urls.href('/styles/registration.css?v=2')} />
+        )}
         {current === 'resources' && (
           <link rel="stylesheet" href={urls.href('/styles/resources.css?v=theme-2')} />
         )}

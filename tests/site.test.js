@@ -161,6 +161,11 @@ for (const base of ['', '/aws_griet']) {
         }
       }
 
+      const registrationPath = base + '/register/cloud-verse/';
+      const registrationResponse = await request(registrationPath);
+      assert.equal(registrationResponse.status, 200, registrationPath);
+      documents.set(registrationPath, await registrationResponse.text());
+
       for (const [path, html] of documents) {
         for (const [, link] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
           if (!link.startsWith('/') && !link.startsWith('#')) continue;
@@ -256,13 +261,20 @@ for (const base of ['', '/aws_griet']) {
       const events = await request(base + '/events/');
       const eventsHtml = await events.text();
       assert.match(eventsHtml, /Cloud Verse/);
-      assert.match(eventsHtml, /January 20–21/);
+      assert.match(eventsHtml, /January 19–20/);
       assert.match(eventsHtml, /Hands-on Workshop<br\s*\/?>AWS Amplify and AWS Bedrock<\/p>/);
       assert.match(eventsHtml, /GRIET College/);
-      assert.match(eventsHtml, /<a [^>]*href="https:\/\/forms\.gle\/eqs7jerkrYs9kdkC8">Register Now/);
+      assert.match(eventsHtml, new RegExp(`<a [^>]*href="${base}/register/cloud-verse/">Register Now`));
       assert.doesNotMatch(eventsHtml, /Date and time to be announced|schedule-deadline/);
       assert.match(eventsHtml, /cloud-verse\.jpg/);
       assert.doesNotMatch(eventsHtml, /events-filters|Past Events|events-bootcamp\.jpg|>Contact<|Join Club/);
+
+      const registration = await request(base + '/register/cloud-verse/');
+      const registrationHtml = await registration.text();
+      assert.match(registrationHtml, /Cloud Verse Registration/);
+      assert.match(registrationHtml, /Full Name/);
+      assert.match(registrationHtml, /Section 1 of 3/);
+      assert.match(registrationHtml, /Registering as/);
 
       const search = await request(base + '/events/?q=lambda&topic=serverless');
       assert.match(await search.text(), /No upcoming events match your search/);

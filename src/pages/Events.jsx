@@ -10,7 +10,7 @@ const cloudVerse = {
   summary: 'AWS Amplify and AWS Bedrock',
   venueLabel: 'GRIET College',
   canRegister: true,
-  registrationUrl: 'https://forms.gle/eqs7jerkrYs9kdkC8',
+  registrationUrl: '/register/cloud-verse/',
   cover: { src: '/images/cloud-verse.jpg', alt: 'AWS logo over Earth', width: 736, height: 417 },
 };
 
@@ -64,7 +64,12 @@ function EventCard({ event, urls }) {
       </details>}
       {event.status && event.status !== 'registration open' && <p className="status">{event.status}</p>}
       <div className="schedule-card-actions">
-        {hasRegistration && <OptionalLink className="schedule-register" href={event.registrationUrl}>
+        {hasRegistration && <OptionalLink
+          className="schedule-register"
+          href={event.registrationUrl.startsWith('/')
+            ? urls.href(event.registrationUrl)
+            : event.registrationUrl}
+        >
           Register Now<span className="events-sr-only"> for {event.title}</span>
         </OptionalLink>}
         {hasRegistration && event.closesAt && <small className="schedule-deadline">Closes {fullDate(event.closesAt)}, {clock(event.closesAt)} IST</small>}
