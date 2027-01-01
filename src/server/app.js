@@ -44,6 +44,7 @@ export function createApp({
 }) {
   const app = express();
   app.disable('x-powered-by');
+  app.use(express.urlencoded({ extended: false, limit: '1mb' }));
 
   app.use((_req, res, next) => {
     res.set({
