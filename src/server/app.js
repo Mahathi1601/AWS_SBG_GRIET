@@ -220,6 +220,7 @@ export function createApp({
         const response = {
           submittedAt: new Date().toISOString(),
           ...fields,
+          section: fields.sectionName,
           paymentScreenshot: {
             name: req.file.originalname,
             type: req.file.mimetype,
