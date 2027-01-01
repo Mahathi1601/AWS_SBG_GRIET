@@ -275,6 +275,7 @@ for (const base of ['', '/aws_griet']) {
       assert.match(registrationHtml, /Full Name/);
       assert.match(registrationHtml, /Section 1 of 3/);
       assert.match(registrationHtml, /Registering as/);
+      assert.doesNotMatch(registrationHtml, /Complete all three sections/);
 
       const search = await request(base + '/events/?q=lambda&topic=serverless');
       assert.match(await search.text(), /No upcoming events match your search/);

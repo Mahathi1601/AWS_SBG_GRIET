@@ -62,7 +62,6 @@ export default function Registration({ urls, registrationQuery = {} }) {
         className="registration-intro"
         title="Cloud Verse"
         accent="Registration"
-        description="Complete all three sections to register for the AWS Amplify and AWS Bedrock workshop."
       />
       <div className="container registration-content">
         {submitted && <div className="registration-success" role="status">Registration submitted successfully.</div>}

@@ -144,7 +144,7 @@ export function createApp({
     async (req, res, next) => {
       try {
         const fields = req.body || {};
-        const formSection = String(fields.section || '');
+        const formSection = String(fields.section || '').trim();
         const forwardTo = (step, extra = {}) => {
           const params = new URLSearchParams();
           params.set('step', String(step));
