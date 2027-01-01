@@ -17,8 +17,8 @@ const leaders = [
     photo: '/images/AWS HOD.jpeg'
   },
   {
-    name: 'Dr. Swetha',
-    role: 'Faculty Coordinator AIML',
+    name: 'Dr. T. Swathi',
+    role: 'Faculty Coordinator - AIML',
     photo: '/images/AWS COORDINATOR.jpeg'
   }
 ];
