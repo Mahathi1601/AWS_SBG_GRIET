@@ -32,7 +32,7 @@ function doPost(request) {
 
   sheet.appendRow([
     payload.submittedAt, payload.fullName, payload.rollNumber, payload.phoneNumber,
-    payload.year, payload.branch, (payload.sectionName || payload.section || ''),
+    payload.year, payload.branch, (payload.section || ''),
     payload.registrationType,
     payload.member2Name || '', payload.member2RollNumber || '',
     payload.member2YearBranchSection || '', payload.member3Name || '',

@@ -42,7 +42,7 @@ function Progress({ step }) {
 }
 
 function HiddenDetails({ values }) {
-  const excluded = new Set(['step', 'section', 'paymentDone', 'submitted']);
+  const excluded = new Set(['step', 'registrationSection', 'paymentDone', 'submitted']);
   return Object.entries(values)
     .filter(([name, value]) => !excluded.has(name) && value !== undefined && value !== '')
     .map(([name, value]) => (
@@ -69,7 +69,7 @@ export default function Registration({ urls, registrationQuery = {} }) {
           <Progress step={step} />
           {step === 1 && (
             <form method="post" action={action}>
-              <input type="hidden" name="section" value="1" />
+              <input type="hidden" name="registrationSection" value="1" />
               <div className="registration-form-heading">
                 <p className="registration-eyebrow">Section 1 of 3</p>
                 <h2>Registration Details</h2>
@@ -81,7 +81,7 @@ export default function Registration({ urls, registrationQuery = {} }) {
                 <Field label="Phone Number (Ex: 9876543210)" name="phoneNumber" placeholder="9876543210" type="tel" pattern="[0-9]{10}" autoComplete="tel" />
                 <Select label="Year" name="year" options={['1st Year', '2nd Year', '3rd Year', '4th Year']} />
                 <Select label="Branch" name="branch" options={['CSE', 'CE', 'AIML', 'CSBS', 'CSD', 'EEE', 'ECE', 'ME']} />
-                <Field label="Section" name="sectionName" placeholder="Ex: A" />
+                <Field label="Section" name="section" placeholder="Ex: A" />
               </div>
               <fieldset className="registration-choice">
                 <legend>Registering as</legend>
@@ -94,7 +94,7 @@ export default function Registration({ urls, registrationQuery = {} }) {
 
           {step === 2 && (
             <form method="post" action={action}>
-              <input type="hidden" name="section" value="2" />
+              <input type="hidden" name="registrationSection" value="2" />
               <HiddenDetails values={values} />
               <div className="registration-form-heading">
                 <p className="registration-eyebrow">Section 2 of 3</p>
@@ -138,7 +138,7 @@ export default function Registration({ urls, registrationQuery = {} }) {
 
           {step === 3 && (
             <form method="post" action={action} encType="multipart/form-data">
-              <input type="hidden" name="section" value="3" />
+              <input type="hidden" name="registrationSection" value="3" />
               <HiddenDetails values={values} />
               <div className="registration-form-heading">
                 <p className="registration-eyebrow">Section 3 of 3</p>

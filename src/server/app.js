@@ -145,7 +145,7 @@ export function createApp({
     async (req, res, next) => {
       try {
         const fields = req.body || {};
-        let formSection = String(fields.section || '').trim();
+        let formSection = String(fields.registrationSection || '').trim();
         if (!formSection) {
           if (req.file) formSection = '3';
           else if (fields.paymentDone) formSection = '2';
@@ -163,7 +163,7 @@ export function createApp({
         };
 
         if (formSection === '1') {
-          const required = ['fullName', 'rollNumber', 'phoneNumber', 'year', 'branch', 'sectionName', 'registrationType'];
+          const required = ['fullName', 'rollNumber', 'phoneNumber', 'year', 'branch', 'section', 'registrationType'];
           if (required.some(field => !String(fields[field] || '').trim())) {
             return res.status(400).type('text').send('Please complete all required fields.');
           }
@@ -202,7 +202,7 @@ export function createApp({
           'phoneNumber',
           'year',
           'branch',
-          'sectionName',
+          'section',
           'registrationType',
           'paymentDone',
           'whatsappJoined',
@@ -220,7 +220,6 @@ export function createApp({
         const response = {
           submittedAt: new Date().toISOString(),
           ...fields,
-          section: fields.sectionName,
           paymentScreenshot: {
             name: req.file.originalname,
             type: req.file.mimetype,
@@ -240,7 +239,7 @@ export function createApp({
           await mkdir(dataDirectory, { recursive: true });
           const columns = [
             'submittedAt', 'fullName', 'rollNumber', 'phoneNumber', 'year', 'branch',
-            'sectionName', 'registrationType', 'member2Name', 'member2RollNumber',
+            'section', 'registrationType', 'member2Name', 'member2RollNumber',
             'member2YearBranchSection', 'member3Name', 'member3RollNumber',
             'member3YearBranchSection', 'member4Name', 'member4RollNumber',
             'member4YearBranchSection', 'paymentDone', 'whatsappJoined',
