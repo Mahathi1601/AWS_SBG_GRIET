@@ -3,3 +3,5 @@ dist/
 .env
 .taste-skill/
 data/
+ARCHITECTURE.md
+AGENTS.md
